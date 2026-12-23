@@ -11,7 +11,7 @@ export { TIPOS };
 export const PALABRAS = ['la web', 'la tienda', 'el catálogo', 'la agenda', 'el panel', 'el sistema'];
 
 // Cinta: modalidades verificables, sin medios de pago ni cifras. No repite el título.
-export const CINTA = ['Pensado primero para el celular', 'Hablas con quien lo hace', 'Desarrollo a medida', 'Pago en dos etapas', 'Dominio a tu nombre', 'Mantenimiento si lo necesitas', 'En persona en Zona Sur, virtual en todo el país'];
+export const CINTA = ['Pensado primero para el celular', 'Hablas con quien lo hace', 'Desarrollo a medida', 'Pago en dos etapas', 'Dominio a tu nombre', 'Mantenimiento si lo necesitas', 'En persona en Buenos Aires, a distancia en cualquier país'];
 
 // Selector de la portada. Seis opciones: vender y recibir pedidos van juntas, porque para quien elige es lo mismo.
 export const NECESIDADES = [
@@ -83,7 +83,7 @@ export const PREGUNTAS = [
   ['¿Necesito tener logo y fotos?', 'No. Si ya los tenes, los usamos. Si falta algo, te explicamos las alternativas antes de empezar.'],
   ['¿Puedo pedir cambios?', 'Sí. La propuesta indica qué revisiones incluye. Si aparece algo fuera del alcance, lo cotizamos antes de hacerlo.'],
   ['¿El hosting está incluido?', 'Depende del proyecto. Te explicamos qué necesita tu web y qué costos puede tener antes de comenzar.'],
-  ['¿En qué zona trabajan?', 'Nos encontramos en persona en Lomas de Zamora, Zona Sur y alrededores cuando el proyecto lo necesita. Con el resto de la Argentina trabajamos a distancia, de principio a fin.'],
+  ['¿En qué zona trabajan?', 'Nos encontramos en persona en la Ciudad de Buenos Aires y el Gran Buenos Aires cuando el proyecto lo necesita. Con el resto de la Argentina y con otros países trabajamos a distancia, de principio a fin.'],
 ];
 
 // Equipo: textos idénticos a los del sitio publicado (nombre, rol y descripción). No se agregan cargos ni biografías.
@@ -177,6 +177,6 @@ export const PREGUNTAS_PAG = [
     ['¿El dominio queda a mi nombre?', 'Sí. El dominio pertenece al cliente. Podemos ayudarte con la compra y configuración, pero queda registrado con tus datos.'],
     ['¿El hosting está incluido?', 'Depende del proyecto. Te explicamos qué necesita tu web y qué costos puede tener antes de comenzar. Si elegís acompañamiento continuo, podemos incluir la gestión técnica dentro del servicio acordado.'],
     ['¿Cómo se paga?', 'Trabajamos con un 50 % para comenzar el proyecto y el 50 % restante una vez aprobado el resultado final y antes de la publicación.'],
-    ['¿En qué zona trabajan?', 'Coordinamos encuentros presenciales en Lomas de Zamora, Zona Sur y alrededores cuando el proyecto lo necesita. Con negocios del resto de la Argentina trabajamos de forma remota. No tenemos una oficina abierta al público.'],
+    ['¿En qué zona trabajan?', 'Coordinamos encuentros presenciales en la Ciudad de Buenos Aires y el Gran Buenos Aires cuando el proyecto lo necesita. Con negocios del resto de la Argentina y de otros países trabajamos de forma remota. No tenemos una oficina abierta al público.'],
   ]],
 ];

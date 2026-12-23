@@ -60,9 +60,9 @@ const organizacion = {
   logo: { '@type': 'ImageObject', url: `${SITIO}/assets/logo.png` }, image: `${SITIO}/assets/nodo-social-preview.png`,
   description: 'Diseño y desarrollo de páginas web, tiendas online, cartas digitales y sistemas a medida para negocios y profesionales.',
   email: 'hola@nododigital.com.ar', telephone: '+54 9 11 3070-0900',
-  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+54 9 11 3070-0900', availableLanguage: 'es', areaServed: 'AR' },
-  // Atención presencial confirmada por NODO el 21/12/2026: Lomas de Zamora, Zona Sur y alrededores. Remota en el resto de la Argentina. Sin oficina abierta al público.
-  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'AdministrativeArea', name: 'Buenos Aires' }, { '@type': 'City', name: 'Lomas de Zamora' }, { '@type': 'Place', name: 'Zona Sur del Gran Buenos Aires' }],
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+54 9 11 3070-0900', availableLanguage: 'es' },
+  // Zona confirmada por NODO el 23/12/2026: encuentros en CABA y Gran Buenos Aires; a distancia con el resto de la Argentina y otros países. Sin oficina abierta al público.
+  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' }, { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' }],
   knowsAbout: ['Diseño web', 'Desarrollo web', 'Tiendas online', 'Cartas digitales', 'Sistemas web a medida', 'SEO local'],
 };
 function grafo(id, p) {
