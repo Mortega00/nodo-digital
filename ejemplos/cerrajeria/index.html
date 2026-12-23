@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- Quitar recién al publicar con datos reales -->
+  <title>Cerrajería Belgrano | Aperturas, cerraduras y copias de llaves</title>
+  <meta name="description" content="Apertura de puertas, cambio de cerraduras y copias de llaves en Belgrano, Núñez y Colegiales.">
+  <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+
+<!-- PORTADA: panel con situaciones + foto a toda la altura -->
+<div class="portada">
+  <div class="panel">
+    <header>
+      <a class="logo" href="index.html"><span aria-hidden="true">CB</span>Cerrajería Belgrano</a>
+      <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+      <nav class="menu" id="menu" aria-label="Principal"><ul>
+        <li><a href="#trabajos">Trabajos</a></li>
+        <li><a href="#zona">Zona</a></li>
+        <li><a href="#copias">Copias</a></li>
+        <li><a href="#pedido">Contacto</a></li>
+      </ul></nav>
+    </header>
+    <div class="titulo">
+      <h1>¿Qué pasó con la puerta?</h1>
+      <p>Cerrajero a domicilio en Belgrano, Núñez y Colegiales.</p>
+    </div>
+    <ul class="situaciones">
+      <li class="urgente"><a href="#pedido" data-elegir="situacion=Me quedé afuera"><b>Me quedé afuera</b><span>Apertura de puerta</span></a></li>
+      <li><a href="#pedido" data-elegir="situacion=Perdí o me robaron las llaves"><b>Perdí las llaves</b><span>Cambio de combinación o cilindro</span></a></li>
+      <li><a href="#pedido" data-elegir="situacion=La cerradura anda mal"><b>La cerradura anda mal</b><span>Reparación o cambio</span></a></li>
+      <li><a href="#pedido" data-elegir="situacion=Necesito copias de llaves"><b>Necesito copias</b><span>Llaves de casa, edificio y candado</span></a></li>
+    </ul>
+  </div>
+  <picture class="portada-foto">
+    <source media="(max-width: 860px)" srcset="img/taller-movil.webp">
+    <img src="img/taller-1800.webp" width="1800" height="1258" alt="Cerrajero trabajando en el banco de un taller azul, con llaves colgadas en la pared" fetchpriority="high">
+  </picture>
+</div>
+
+<main id="contenido">
+  <!-- ANTES DE LLAMAR -->
+  <section class="tener ancho" aria-labelledby="t-tener">
+    <h2 id="t-tener">Si es una apertura, tené esto a mano</h2>
+    <ol>
+      <li><b>La dirección completa</b> Con piso, departamento y entre qué calles.</li>
+      <li><b>Una foto de la cerradura</b> Sirve para saber qué herramienta llevar y pasarte un precio.</li>
+      <li><b>Algo que muestre que vivís ahí</b> Documento con el domicilio, contrato o una factura. Si quedó adentro, se revisa al abrir.</li>
+    </ol>
+  </section>
+
+  <!-- TRABAJOS -->
+  <section class="trabajos" id="trabajos" aria-labelledby="t-trabajos">
+    <h2 class="oculto" id="t-trabajos">Trabajos</h2>
+    <article class="trabajo">
+      <img src="img/cerradura-1400.webp" width="1400" height="1051" loading="lazy" alt="Una persona ajusta la cerradura en el canto de una puerta blanca">
+      <div>
+        <h3>Cerraduras y cilindros</h3>
+        <p>Instalación, reparación y cambio en puertas de madera, chapa y blindadas. Cuando alcanza con cambiar el cilindro o la combinación, no hace falta cambiar la cerradura entera.</p>
+        <a class="enlace" href="#pedido" data-elegir="situacion=La cerradura anda mal">Consultar por una cerradura</a>
+      </div>
+    </article>
+    <article class="trabajo trabajo--auto">
+      <div>
+        <h3>Aperturas de casa y auto</h3>
+        <p>Primero se intenta abrir sin romper. Si hay que reemplazar una pieza, te lo decimos antes de empezar y decidís vos.</p>
+        <a class="enlace" href="#pedido" data-elegir="situacion=Me quedé afuera">Pedir una apertura</a>
+      </div>
+      <img src="img/auto-1200.webp" width="1200" height="800" loading="lazy" alt="Herramienta de apertura colocada en la cerradura de un auto">
+    </article>
+  </section>
+
+  <!-- ZONA -->
+  <section class="zona" id="zona" aria-labelledby="t-zona">
+    <div class="ancho">
+      <h2 id="t-zona">Dónde vamos</h2>
+      <ul>
+        <li>Belgrano</li><li>Núñez</li><li>Colegiales</li>
+      </ul>
+      <p>¿Estás cerca pero en otro barrio? <a href="#pedido">Preguntanos</a> y te decimos si llegamos.</p>
+    </div>
+  </section>
+
+  <!-- COPIAS -->
+  <section class="copias" id="copias" aria-labelledby="t-copias">
+    <img src="img/llaves-1100.webp" width="1100" height="1467" loading="lazy" alt="Tablero con llaves de distintos tipos ordenadas en filas">
+    <div>
+      <h2 id="t-copias">Copias de llaves</h2>
+      <p>Traé la llave original al local. Si es una copia gastada, avisanos: conviene probarla antes.</p>
+      <dl>
+        <div><dt>Yale y dentadas</dt><dd>Puertas de casa, rejas y candados</dd></div>
+        <div><dt>Doble paleta</dt><dd>Cerraduras de seguridad</dd></div>
+        <div><dt>Computadas</dt><dd>Con puntos, según disponibilidad</dd></div>
+        <div><dt>Edificios</dt><dd>Juegos para consorcios y administraciones</dd></div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- PEDIDO -->
+  <section class="pedido" id="pedido" aria-labelledby="t-pedido">
+    <div class="ancho">
+      <div class="pedido-texto">
+        <h2 id="t-pedido">Contanos y te respondemos con un precio</h2>
+        <dl class="datos">
+          <div data-fila hidden><dt>Teléfono</dt><dd><a data-enlace="telefono" hidden><span data-dato="telefono"></span></a></dd></div>
+          <div data-fila hidden><dt>Horario</dt><dd data-dato="horarios"></dd></div>
+          <div data-fila hidden><dt>Local</dt><dd><span data-dato="direccion"></span> <a data-enlace="mapa" hidden>Ver mapa</a></dd></div>
+          <div><dt>Zona</dt><dd>Belgrano, Núñez y Colegiales</dd></div>
+        </dl>
+      </div>
+      <div>
+        <form data-pedido="Hola, necesito un cerrajero.">
+          <div class="campo"><label for="situacion">Qué pasó</label>
+            <select id="situacion" name="situacion" data-etiqueta="Situación" required>
+              <option value="">Elegí una opción</option>
+              <option>Me quedé afuera</option><option>Perdí o me robaron las llaves</option><option>La cerradura anda mal</option><option>Necesito copias de llaves</option><option>Es para un edificio</option>
+            </select></div>
+          <div class="campo"><label for="lugar">Dirección y barrio</label><input id="lugar" name="lugar" data-etiqueta="Dirección" autocomplete="street-address" required></div>
+          <div class="campo"><label for="detalle">Detalle (opcional)</label><textarea id="detalle" name="detalle" data-etiqueta="Detalle"></textarea></div>
+          <button class="boton" type="submit">Preparar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie"><div class="ancho"><b>Cerrajería Belgrano</b><span>Aperturas, cerraduras y copias</span><a href="#contenido">Volver arriba</a></div></footer>
+
+<!-- Barra fija en celular -->
+<a class="barra-fija" href="#pedido" data-enlace="telefono">Pedir un cerrajero</a>
+
+<script src="datos.js"></script>
+<script src="../compartido/base.js"></script>
+</body>
+</html>

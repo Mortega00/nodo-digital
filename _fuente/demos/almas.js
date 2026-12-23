@@ -1,0 +1,47 @@
+// Almas Lindas: formación en estética. Se recorren cursos y talleres, se pide información y del otro lado cada consulta llega ordenada por curso.
+// Los cursos salen del sitio que NODO hizo para Almas Lindas. No hay precios ni fechas de inicio, y el panel es conceptual: la clienta no lo contrató.
+import { REC, esc, ahora, plural, bot, casilla, tabs, conf, listo, pasos, verPanel } from './nucleo.js';
+const C = [['pelu', 'Peluquería Integral Profesional', 'curso', 'pelo', 'De cero a trabajar en un salón: corte, color, peinado y tratamientos.', [['9 meses', '1 clase por semana'], ['4 meses y medio', '2 clases por semana']]],
+  ['barb', 'Barbería Nivel 1', 'curso', 'pelo', 'Las bases del corte masculino, la máquina y la barba.', [['1 mes', '2 clases por semana']]],
+  ['colo', 'Colorimetría Inicial', 'curso', 'color', 'Teoría del color, fondos de aclaración y primeras técnicas.', [['4 meses', '1 clase por semana']]],
+  ['mast', 'Máster en Colorimetría Avanzada', 'curso', 'color', 'Para quien ya colorea y quiere resolver trabajos complejos.', [['4 meses', '1 clase por semana']]],
+  ['cosm', 'Cosmetología Inicial', 'curso', 'piel', 'Limpieza, tipos de piel y protocolos de cabina.', [['6 meses', '1 clase por semana']]],
+  ['trat', 'Tratamientos Capilares', 'taller', 'pelo', 'Diagnóstico y tratamientos para cada tipo de cabello.', [['1 mes', '1 clase por semana']]],
+  ['alis', 'Alisado Fotónico Láser', 'taller', 'pelo', 'La técnica completa, con práctica guiada.', [['6 horas', 'en dos encuentros']]],
+  ['ceja', 'Cejas', 'taller', 'piel', 'Diseño, perfilado y trabajo sobre modelos.', [['1 día', 'intensivo'], ['2 encuentros', 'en semanas distintas']]]];
+const AREAS = [['todas', 'Todo'], ['pelo', 'Cabello'], ['color', 'Color'], ['piel', 'Estética']], curso = id => C.find(c => c[0] === id);
+const DUDAS = { insc: 'Inscripción', fecha: 'Fechas', arancel: 'Aranceles' }, EST = ['Nueva', 'Contactada', 'Interesada', 'Inscripta'];
+const firma = `<img src="${REC}/marcas/almas-firma.svg" class="af" alt="Almas Lindas" width="170" height="60">`;
+const nuevo = () => ({ area: 'todas', tipo: 'todos', ver: null, mod: 0, form: false, dudas: ['insc'], nombre: '', falta: false, mia: null, ok: false, filtro: 'todas', abierta: null, nuevo: null, sig: 9,
+  cons: [{ id: 1, c: 'pelu', mod: 0, quien: 'Carla M.', dudas: ['insc', 'arancel'], hora: ahora(180), e: 2 }, { id: 2, c: 'pelu', mod: 1, quien: 'Romina S.', dudas: ['fecha'], hora: ahora(95), e: 0 }, { id: 3, c: 'colo', mod: 0, quien: 'Belén A.', dudas: ['fecha', 'arancel'], hora: ahora(70), e: 1 }, { id: 4, c: 'ceja', mod: 1, quien: 'Daiana P.', dudas: ['insc'], hora: ahora(22), e: 0 }] });
+
+function cliente(s) {
+  const m = s.cons.find(c => c.id === s.mia), tapa = s.ver || s.ok ? ' inert' : '', l = C.filter(c => (s.area === 'todas' || c[3] === s.area) && (s.tipo === 'todos' || c[2] === s.tipo));
+  let h = `<div class="sc al" data-k="lista"${tapa}><div class="al__t">${firma}<h4>Aprendé un oficio que te guste.</h4></div>${tabs('Área', AREAS, s.area, 'area', 'al__a')}<div class="al__f"><span>${plural(l.length, 'propuesta', 'propuestas')}</span>${[['curso', 'Cursos'], ['taller', 'Talleres']].map(([v, t]) => bot(t, 'tipo', { v }, { 'aria-pressed': `${s.tipo === v}` })).join('')}</div>
+<ul class="al__l">${l.map(c => `<li data-k="c-${c[0]}">${bot(`<b>${c[1]}</b><span>${c[5][0][0]}, ${c[5][0][1]}</span><em>${c[2] === 'curso' ? 'Curso' : 'Taller'}</em>`, 'ver', { c: c[0] })}</li>`).join('') || '<li class="vacio">No hay talleres en esta área por ahora.</li>'}</ul></div>
+${m && !m.baja ? `<div class="pie-t"${tapa}>${bot(`<span>Tu consulta</span><span>${EST[m.e]}</span>`, 'mia', {}, { class: 'b b--li b--w b--dos' })}</div>` : ''}`;
+  if (s.ver) { const c = curso(s.ver);
+    h += `<div class="ac" data-k="ficha" role="dialog" aria-label="${c[1]}"><header>${bot('<span aria-hidden="true">←</span>', 'volver', {}, { class: 'ac__v', 'aria-label': s.form ? 'Volver al curso' : 'Volver a los cursos', 'data-foco': true })}<span>${c[2] === 'curso' ? 'Curso' : 'Taller'}</span></header>
+${s.form ? `<div class="sc" data-k="form"><form class="form" id="al-f"><h4>Pedí información</h4><p class="ac__q">${c[1]}, ${c[5][s.mod].join(', ')}</p><fieldset><legend>¿Qué querés saber?</legend><div class="ops">${Object.entries(DUDAS).map(([k, t]) => casilla('dudas', k, s.dudas.includes(k), t, 'duda')).join('')}</div></fieldset><label class="cam"><span>Tu nombre</span><input data-txt="nombre" value="${esc(s.nombre)}" maxlength="30" autocomplete="off" placeholder="Puede ser inventado"${s.falta ? ' aria-invalid="true" aria-describedby="al-e"' : ''}></label>${s.falta ? '<p class="ac__e" id="al-e" role="alert">Escribí un nombre para enviar la consulta.</p>' : ''}<p class="ac__n">Es un ejemplo: no le llega a nadie.</p><button type="button" data-a="enviar" data-env hidden></button></form></div><div class="pie-t">${bot('Enviar consulta', 'enviar', {}, { class: 'b b--w', disabled: !s.dudas.length })}</div>`
+      : `<div class="sc" data-k="det"><div class="ac__c"><h4>${c[1]}</h4><p>${c[4]}</p><fieldset><legend>${c[5].length > 1 ? 'Elegí cómo cursarlo' : 'Cómo se cursa'}</legend>${c[5].map((o, i) => `<label class="op"><input type="radio" name="mod" value="${i}" data-c="mod"${i === s.mod ? ' checked' : ''}><span><b>${o[0]}</b>${o[1]}</span></label>`).join('')}</fieldset><p class="ac__n">Fechas y aranceles te los pasa el equipo de Almas Lindas cuando consultás.</p></div></div><div class="pie-t">${bot('Pedir información', 'form', {}, { class: 'b b--w' })}</div>`}</div>`; }
+  if (s.ok && m) h += m.baja ? listo('Consulta retirada', 'Ya no figura en el panel.', bot('Ver los cursos', 'seguir', {}, { class: 'b' })) : listo(['¡Consulta enviada!', 'Ya te escribieron', '¡Qué bueno que te interese!', '¡Nos vemos en clase!'][m.e], `${curso(m.c)[1]}. Preguntaste por ${m.dudas.map(d => DUDAS[d].toLowerCase()).join(', ').replace(/, ([^,]*)$/, ' y $1')}.`, `${verPanel}${bot('Seguir mirando', 'seguir', {}, { class: 'b' })}${m.e < 3 ? conf(s, 'mia', 'Retirar consulta', '¿Retirar?', 'Sí, retirar', 'retirar') : ''}`, pasos(['Enviada', 'Contactada', 'Interesada', 'Inscripta'], m.e));
+  return h;
+}
+function negocio(s) {
+  const viva = s.cons.filter(c => !c.baja), ids = [...new Set(viva.map(c => c.c))], f = s.filtro === 'todas' ? viva : viva.filter(c => c.e === +s.filtro), grupos = C.filter(c => ids.includes(c[0]) && f.some(x => x.c === c[0]));
+  return `<p class="ap__c">Una demostración conceptual de lo que podríamos desarrollar. Almas Lindas hoy no tiene este panel.</p><div class="nc"><h4>Personas interesadas</h4><p>${plural(viva.filter(c => !c.e).length, 'consulta sin responder', 'consultas sin responder')}</p></div>
+<div class="ap__e" role="group" aria-label="Filtrar por seguimiento">${[['todas', 'Todas', viva.length], ...EST.map((t, i) => [`${i}`, t, viva.filter(c => c.e === i).length])].map(([v, t, n]) => bot(`<b>${n}</b>${t}`, 'filtro', { v }, { 'aria-pressed': `${s.filtro === v}` })).join('')}</div>
+<div class="nl ap" data-k="grupos">${grupos.map(c => { const l = f.filter(x => x.c === c[0]); return `<section data-k="g-${c[0]}" aria-label="${c[1]}"><h5>${c[1]} <span>${plural(l.length, 'persona', 'personas')}</span></h5><ul>${[...l].reverse().map(x => `<li data-k="x-${x.id}"${s.nuevo === x.id ? ' data-nuevo' : ''}><i aria-hidden="true">${esc(x.quien[0].toUpperCase())}</i><span class="ap__q"><b>${esc(x.quien)}</b><small>${x.hora} · ${curso(x.c)[5][x.mod][0]}</small></span><span class="ap__d">${x.dudas.map(d => `<span>${DUDAS[d]}</span>`).join('')}</span><label class="ap__s"><span class="sr">Seguimiento de ${esc(x.quien)}</span><select data-c="est" data-id="${x.id}">${EST.map((t, i) => `<option value="${i}"${i === x.e ? ' selected' : ''}>${t}</option>`).join('')}</select></label></li>`).join('')}</ul></section>`; }).join('') || '<p class="vacio">No hay personas en este estado.</p>'}</div>`;
+}
+export default {
+  tel: 'Celular de una persona interesada en Almas Lindas', pan: 'Panel conceptual de consultas', nuevo, cliente, negocio,
+  acciones: {
+    area(d, a) { a.s.area = d.v; }, tipo(d, a) { a.s.tipo = a.s.tipo === d.v ? 'todos' : d.v; }, filtro(d, a) { a.s.filtro = d.v; }, mia(d, a) { a.s.ok = true; },
+    ver(d, a) { Object.assign(a.s, { ver: d.c, mod: 0, form: false, falta: false }); }, form(d, a) { a.s.form = true; a.foco('[data-c=duda]'); },
+    volver(d, a) { const s = a.s; if (s.form) { s.form = false; a.foco('[data-a=form]'); } else { a.foco(`[data-a=ver][data-c=${s.ver}]`); s.ver = null; } },
+    enviar(d, a) { const s = a.s; if (!s.nombre.trim()) { s.falta = true; a.foco('[data-txt=nombre]'); return; } const c = { id: s.sig++, c: s.ver, mod: s.mod, quien: s.nombre.trim(), dudas: s.dudas, hora: ahora(), e: 0 }; s.cons.push(c); Object.assign(s, { mia: c.id, nuevo: c.id, ok: true, ver: null, form: false, falta: false, filtro: 'todas' }); a.enviar('Consulta enviada. Ya está en el panel, dentro de su curso.'); },
+    seguir(d, a) { a.s.ok = false; }, retirar(d, a) { a.s.cons.find(c => c.id === a.s.mia).baja = true; a.enviar('Consulta retirada.'); },
+  },
+  cambios: { mod(d, a, el) { a.s.mod = +el.value; }, duda(d, a, el) { const s = a.s; s.dudas = el.checked ? [...s.dudas, el.value] : s.dudas.filter(x => x !== el.value); },
+    est(d, a, el) { const c = a.s.cons.find(c => c.id === +d.id); c.e = +el.value; const t = `${c.quien}: ${EST[c.e].toLowerCase()}.`; c.id === a.s.mia ? a.responder(t) : a.avisar(t); } },
+};

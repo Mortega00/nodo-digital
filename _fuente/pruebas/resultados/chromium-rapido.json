@@ -1,0 +1,11 @@
+{
+ "fecha": "2026-12-21T00:56:39.518Z",
+ "navegador": "chromium",
+ "comprobaciones": 348,
+ "fallas": [
+  [
+   "bienvenida",
+   "no aparece la primera vez"
+  ]
+ ]
+}
