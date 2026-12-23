@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex"><!-- Quitar recién al publicar con datos reales -->
+  <title>Gomería del Sur | Pinchaduras, alineación y cubiertas en Lanús</title>
+  <meta name="description" content="Reparación de pinchaduras, alineación, balanceo y cubiertas nuevas y usadas en Lanús.">
+  <link rel="stylesheet" href="../compartido/base.css">
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+<a class="saltar" href="#contenido">Ir al contenido</a>
+<header class="cabecera"><div class="ancho">
+  <a class="logo" href="index.html">Gomería <b>del Sur</b></a>
+  <nav class="menu" id="menu" aria-label="Principal"><ul>
+    <li><a href="#medida">Cubiertas</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#turno">Turnos</a></li>
+    <li><a href="#turno">Contacto</a></li>
+  </ul></nav>
+  <span class="cabecera-dato" data-fila hidden><a data-enlace="telefono" hidden><span data-dato="telefono"></span></a></span>
+  <button class="abrir-menu" type="button" aria-expanded="false" aria-controls="menu">Menú</button>
+</div></header>
+
+<main id="contenido">
+  <!-- PORTADA: taller a pantalla completa, bloque negro y buscador por medida -->
+  <section class="portada">
+    <picture>
+      <source media="(max-width: 860px)" srcset="img/taller-movil.webp">
+      <img src="img/taller-2000.webp" width="2000" height="1332" fetchpriority="high" alt="Gomero con mameluco azul acerca una rueda a un auto naranja en el taller">
+    </picture>
+    <div class="portada-bloque">
+      <h1>Pinchaduras, alineación y cubiertas en Lanús</h1>
+      <p>Para autos, camionetas y utilitarios chicos.</p>
+      <a class="boton" href="#turno">Pedir turno</a>
+    </div>
+  </section>
+
+  <section class="buscador" id="medida" aria-labelledby="t-medida">
+    <div class="ancho">
+      <h2 id="t-medida">Consultá tu cubierta por medida</h2>
+      <form data-pedido="Hola, quiero consultar por cubiertas.">
+        <div class="campo"><label for="ancho-cub">Ancho</label><select id="ancho-cub" name="ancho" data-etiqueta="Ancho" required><option value="">Elegí</option><option>155</option><option>165</option><option>175</option><option>185</option><option>195</option><option>205</option><option>215</option><option>225</option><option>235</option><option>245</option><option>255</option><option>265</option></select></div>
+        <div class="campo"><label for="perfil">Perfil</label><select id="perfil" name="perfil" data-etiqueta="Perfil" required><option value="">Elegí</option><option>40</option><option>45</option><option>50</option><option>55</option><option>60</option><option>65</option><option>70</option><option>75</option><option>80</option></select></div>
+        <div class="campo"><label for="rodado">Rodado</label><select id="rodado" name="rodado" data-etiqueta="Rodado" required><option value="">Elegí</option><option>R13</option><option>R14</option><option>R15</option><option>R16</option><option>R17</option><option>R18</option></select></div>
+        <div class="campo"><label for="estado">Estado</label><select id="estado" name="estado" data-etiqueta="Estado"><option>Nueva o usada</option><option>Nueva</option><option>Usada</option></select></div>
+        <button class="boton" type="submit">Consultar</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- LEER LA CUBIERTA -->
+  <section class="leer" aria-labelledby="t-leer">
+    <div class="leer-texto">
+      <h2 id="t-leer">La medida está en el costado de la cubierta</h2>
+      <dl class="medida">
+        <div><dd>195</dd><dt>Ancho en milímetros</dt></div>
+        <div><dd><i>/</i>65</dd><dt>Perfil: alto del costado, en porcentaje</dt></div>
+        <div><dd>R15</dd><dt>Rodado de la llanta, en pulgadas</dt></div>
+      </dl>
+      <p>Si no la encontrás, escribinos la marca, el modelo y el año del auto.</p>
+    </div>
+    <img src="img/dibujo-1000.webp" width="1000" height="1497" loading="lazy" alt="Detalle del dibujo de una cubierta apilada">
+  </section>
+
+  <!-- SERVICIOS: pizarra -->
+  <section class="servicios" id="servicios" aria-labelledby="t-serv">
+    <div class="ancho">
+      <h2 id="t-serv">Servicios</h2>
+      <div class="pizarra">
+        <ul>
+          <li><h3>Pinchaduras</h3><p>Desmontamos, buscamos la pérdida y reparamos. Si la cubierta no se puede reparar, te la mostramos.</p></li>
+          <li><h3>Alineación</h3><p>Cuando el auto se va para un costado o la cubierta se gasta de un solo lado.</p></li>
+          <li><h3>Balanceo</h3><p>Cuando vibra el volante. También al poner cubiertas o rotarlas.</p></li>
+          <li><h3>Rotación</h3><p>Cambio de posición para que las cuatro se gasten parejo.</p></li>
+          <li><h3>Cambio de cubiertas</h3><p>Colocación, válvula y balanceo, con las tuyas o las que elijas acá.</p></li>
+        </ul>
+        <figure>
+          <img class="foto-a" src="img/rueda-1400.webp" width="1400" height="933" loading="lazy" alt="Gomero agachado saca la rueda de un auto">
+          <img class="foto-b" src="img/inflado-1400.webp" width="1400" height="933" loading="lazy" alt="Mano colocando la manguera de aire en la válvula de una rueda">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUEVAS Y USADAS -->
+  <section class="deposito" aria-labelledby="t-dep">
+    <img src="img/deposito-1800.webp" srcset="img/deposito-1000.webp 1000w, img/deposito-1800.webp 1800w" sizes="100vw" width="1800" height="1200" loading="lazy" alt="Pasillo de depósito con cubiertas apiladas y estanterías">
+    <div class="deposito-texto">
+      <h2 id="t-dep">Nuevas o usadas</h2>
+      <p>Decinos cuánto andás y cuánto querés gastar. En las usadas revisamos con vos el dibujo, los costados y la fecha de fabricación.</p>
+      <a class="boton" href="#medida">Consultar por medida</a>
+    </div>
+  </section>
+
+  <!-- TURNO -->
+  <section class="turno" id="turno" aria-labelledby="t-turno">
+    <div class="ancho">
+      <div>
+        <h2 id="t-turno">Pedí turno</h2>
+        <p>Para alineación, balanceo o cambio de cubiertas. Por una pinchadura, escribinos antes de venir.</p>
+        <dl class="datos">
+          <div data-fila hidden><dt>Horario</dt><dd data-dato="horarios"></dd></div>
+          <div data-fila hidden><dt>Dirección</dt><dd><span data-dato="direccion"></span> <a data-enlace="mapa" hidden>Cómo llegar</a></dd></div>
+          <div data-fila hidden><dt>Teléfono</dt><dd><a data-enlace="telefono" hidden><span data-dato="telefono"></span></a></dd></div>
+          <div><dt>Zona</dt><dd>Lanús</dd></div>
+        </dl>
+      </div>
+      <div>
+        <form data-pedido="Hola, quiero pedir un turno.">
+          <div class="campo"><label for="trabajo">Servicio</label><select id="trabajo" name="trabajo" data-etiqueta="Servicio" required><option value="">Elegí</option><option>Pinchadura</option><option>Alineación</option><option>Balanceo</option><option>Alineación y balanceo</option><option>Rotación</option><option>Cambio de cubiertas</option></select></div>
+          <div class="campo"><label for="auto">Auto y modelo</label><input id="auto" name="auto" data-etiqueta="Vehículo" required></div>
+          <div class="campo"><label for="dia">Día que te queda bien</label><input id="dia" name="dia" data-etiqueta="Día preferido"></div>
+          <div class="campo"><label for="nombre">Nombre</label><input id="nombre" name="nombre" data-etiqueta="Nombre" autocomplete="name"></div>
+          <button class="boton" type="submit">Preparar mensaje</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="pie"><div class="ancho"><span class="logo">Gomería <b>del Sur</b></span><span>Pinchaduras, alineación, balanceo y cubiertas en Lanús</span></div></footer>
+<script src="datos.js"></script>
+<script src="../compartido/base.js"></script>
+</body>
+</html>
