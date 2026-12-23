@@ -17,7 +17,7 @@ export const abrir = async (w, tema, reducido = true, { intro = false, init } = 
   if (init) await c.addInitScript(init);
   const p = await c.newPage(); p.malos = []; p.externos = [];
   // Independencia: navegar la web comercial no pide nada a otros dominios (ni Supabase, ni analítica, ni fuentes externas).
-  p.on('request', r => { const u = r.url(); if (/^https?:/.test(u) && !/^https?:\/\/(127\.0\.0\.1|localhost)[:/]/.test(u)) p.externos.push(u); });
+  p.on('request', r => { const u = r.url(); if (/^https?:/.test(u) && new URL(u).origin !== new URL(B).origin) p.externos.push(u); });
   p.on('console', m => m.type() === 'error' && p.malos.push(m.text())); p.on('pageerror', e => p.malos.push(e.message)); p.on('response', r => r.status() >= 400 && p.malos.push(`${r.status()} ${r.url()}`));
   return p;
 };

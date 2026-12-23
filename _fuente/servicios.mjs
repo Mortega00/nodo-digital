@@ -8,7 +8,7 @@ export const SERVICIOS = [
   {
     id: 'diseno-web', nombre: 'Diseño y desarrollo web', corto: 'Páginas web', tipo: 'Diseño y desarrollo de páginas web',
     titulo: 'Diseño de páginas web para negocios | NODO Digital',
-    descripcion: 'Páginas web a medida para negocios y profesionales: pensadas para el celular y con el contacto a un toque. En Zona Sur y a distancia en toda la Argentina.',
+    descripcion: 'Páginas web a medida para negocios y profesionales: pensadas para el celular y con el contacto a un toque. En Buenos Aires y a distancia.',
     h1: 'Diseño y desarrollo de páginas web para negocios',
     intro: 'Una web propia que explica qué haces, genera confianza y deja el contacto a un toque. La diseñamos y la programamos a medida, sin plantillas cerradas, para negocios, emprendedores y profesionales.',
     linea: 'Sitios de una o varias páginas, hechos a medida y pensados primero para el celular.',
@@ -21,7 +21,7 @@ export const SERVICIOS = [
       ['¿Cuánto tarda?', 'Depende del alcance y de tener el material necesario. El tiempo estimado queda definido en la propuesta, antes de comenzar.'],
       ['¿Qué necesito para empezar?', 'Una lista de tus servicios y, si los tenes, logo y fotos. Si falta algo, te explicamos las alternativas antes de empezar.'],
       ['¿El dominio queda a mi nombre?', 'Sí. Te ayudamos a comprarlo y configurarlo, pero queda registrado con tus datos.'],
-      ['¿Dónde trabajan?', 'Coordinamos encuentros en persona en Lomas de Zamora, Zona Sur y alrededores. Con negocios de otras provincias trabajamos a distancia, con el mismo proceso.'],
+      ['¿Dónde trabajan?', 'Coordinamos encuentros en persona en la Ciudad de Buenos Aires y el Gran Buenos Aires. Con negocios de otras provincias y de otros países trabajamos a distancia, con el mismo proceso.'],
     ],
     q: 'mostrar', rel: ['landing-pages', 'presencia-local', 'mantenimiento-web'],
   },
