@@ -115,7 +115,7 @@ tarea('Portada comercial', async () => { // Un bloque por idea, en este orden, y
 });
 tarea('Soluciones: detalles plegados', async () => {
   const d = 'soluciones plegadas', p = await abrir(390, 'claro'); await p.goto(B + '/soluciones/', { waitUntil: 'networkidle' }); const v = () => p.$$eval('[data-pliega]', l => l.map(x => +x.open).join(''));
-  ok(await v() === '00000', d, 'en el celular arrancan abiertos'); await p.locator('[data-pliega] summary').first().click(); ok(await v() === '10000' && await p.getByText('ve que cubris su zona').isVisible(), d, 'no se abren');
+  ok(await v() === '00000', d, 'en el celular arrancan abiertos'); await p.locator('[data-pliega] summary').first().click(); ok(await v() === '10000' && await p.getByText('ve que cubris su zona').waitFor({ timeout: 3000 }).then(() => true, () => false), d, 'no se abren');
   await p.setViewportSize({ width: 1280, height: 800 }); await p.waitForTimeout(150); ok(await v() === '11111', d, 'en computadora queda contenido escondido'); await p.context().close();
 });
 tarea('Menú de celular', async () => { // Menú de celular

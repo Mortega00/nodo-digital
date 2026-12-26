@@ -13,7 +13,7 @@ export const SERVICIOS = [
     intro: 'Una web propia que explica qué haces, genera confianza y deja el contacto a un toque. La diseñamos y la programamos a medida, sin plantillas cerradas, para negocios, emprendedores y profesionales.',
     linea: 'Sitios de una o varias páginas, hechos a medida y pensados primero para el celular.',
     paraQuien: ['Profesionales y consultorios que necesitan presentar sus especialidades y recibir turnos o consultas', 'Comercios y emprendimientos que hoy dependen solo de redes o de WhatsApp', 'Estudios y servicios con muchas prestaciones que cuesta explicar', 'Negocios con una web vieja que no se ve bien en el celular'],
-    opciones: [['Sitio institucional', 'Varias páginas: quiénes son, servicios, preguntas y contacto. Conviene cuando hay mucho para explicar o públicos distintos.'], ['Una sola página', 'Todo en un recorrido corto con un objetivo claro. Ver <a href="/servicios/landing-pages/">landing pages</a>.'], ['Rediseño', 'Si ya tenes una web, revisamos qué conviene conservar, ordenar o replantear antes de construir.']],
+    opciones: [['Sitio institucional', 'Varias páginas: quiénes son, servicios, preguntas y contacto. Conviene cuando hay mucho para explicar o públicos distintos.'], ['Una sola página', 'Todo en un recorrido corto con un objetivo claro. Ver <a href="/servicios/landing-pages/">landing pages</a>.'], ['Rediseño', 'Si ya tenes una web, revisamos qué conviene conservar, ordenar o replantear antes de construir. Ver <a href="/servicios/rediseno-web/">rediseño web</a>.']],
     incluye: ['Estructura de páginas y textos que ordenamos con vos', 'Diseño propio, pensado primero para el celular', 'Desarrollo a medida, liviano y sin funciones de más', 'WhatsApp, horarios, zona de atención o mapa cuando corresponden', 'Base técnica para buscadores: títulos, descripciones, sitemap y datos estructurados', 'Publicación y dominio registrado a tu nombre'],
     ej: ['nativa', 'gloria', 'cava', 'raices'], demos: ['almas','raices'],
     preguntas: [
@@ -21,9 +21,28 @@ export const SERVICIOS = [
       ['¿Cuánto tarda?', 'Depende del alcance y de tener el material necesario. El tiempo estimado queda definido en la propuesta, antes de comenzar.'],
       ['¿Qué necesito para empezar?', 'Una lista de tus servicios y, si los tenes, logo y fotos. Si falta algo, te explicamos las alternativas antes de empezar.'],
       ['¿El dominio queda a mi nombre?', 'Sí. Te ayudamos a comprarlo y configurarlo, pero queda registrado con tus datos.'],
-      ['¿Dónde trabajan?', 'Coordinamos encuentros en persona en la Ciudad de Buenos Aires y el Gran Buenos Aires. Con negocios de otras provincias y de otros países trabajamos a distancia, con el mismo proceso.'],
+      ['¿Dónde trabajan?', 'Coordinamos encuentros en persona en la Ciudad de Buenos Aires y el Gran Buenos Aires. Con negocios de otras provincias y de otros países trabajamos <a href="/servicios/diseno-web-a-distancia/">a distancia</a>, con el mismo proceso.'],
     ],
     q: 'mostrar', rel: ['landing-pages', 'presencia-local', 'mantenimiento-web'],
+  },
+  {
+    id: 'rediseno-web', nombre: 'Rediseño web', corto: 'Rediseño web', tipo: 'Rediseño de páginas web',
+    titulo: 'Rediseño de páginas web para negocios | NODO Digital',
+    descripcion: 'Rediseño web para negocios con una página vieja, lenta o difícil de usar en el celular. Revisamos qué conservar y qué rehacer antes de construir.',
+    h1: 'Rediseño web: tu página actual, más clara y lista para el celular',
+    intro: 'Si tu web quedó vieja, se ve mal en el celular o ya no cuenta lo que haces, no siempre hay que tirarla. Primero la revisamos con vos y separamos lo que funciona de lo que conviene rehacer.',
+    linea: 'Tu web actual, revisada y rehecha donde hace falta.',
+    paraQuien: ['Negocios con una web que no se lee bien en el celular', 'Webs que tardan en abrir o muestran errores', 'Negocios que cambiaron y su página sigue contando lo de antes', 'Quienes no pueden actualizar su web o perdieron contacto con quien la hizo'],
+    opciones: [['Ordenar lo que hay', 'Si la base sirve, trabajamos sobre los textos, el recorrido y el contacto.'], ['Rehacer el diseño', 'El contenido que funciona pasa a un diseño nuevo, pensado primero para el celular.'], ['Empezar de nuevo', 'Cuando la web actual limita más de lo que ayuda. Ver <a href="/servicios/diseno-web/">diseño y desarrollo web</a>.']],
+    incluye: ['Revisión de la web actual: qué conservar, ordenar o replantear', 'Textos y páginas reorganizados con vos', 'Diseño propio, pensado primero para el celular', 'Direcciones viejas que llevan a las nuevas cuando cambian', 'Base técnica para buscadores: títulos, descripciones, sitemap y datos estructurados'],
+    ej: [],
+    preguntas: [
+      ['¿Cuánto cuesta rediseñar una página web?', 'Depende de cuántas páginas tenga y de cuánto se pueda conservar. Primero miramos tu web actual y después te mandamos una propuesta por escrito con alcance, tiempos y precio.'],
+      ['¿Voy a perder lo que ya tengo en Google?', 'Un rediseño puede mover posiciones y nadie puede garantizar lo contrario. Para cuidarlo, conservamos las direcciones que se puedan y llevamos las viejas a las nuevas.'],
+      ['¿Mi web sigue funcionando mientras tanto?', 'Sí, si hoy está en línea: construimos la nueva aparte y la reemplazamos cuando la aprobas.'],
+      ['¿Qué necesitan para empezar?', 'La dirección de tu web y saber qué no te está funcionando. Los accesos al dominio y al hosting los vemos más adelante, cuando hagan falta.'],
+    ],
+    q: 'mostrar', rel: ['diseno-web', 'mantenimiento-web', 'presencia-local'],
   },
   {
     id: 'landing-pages', nombre: 'Landing pages', corto: 'Landing pages', tipo: 'Diseño de landing pages',
@@ -65,8 +84,8 @@ export const SERVICIOS = [
   },
   {
     id: 'cartas-digitales', nombre: 'Cartas digitales para gastronomía', corto: 'Cartas digitales', tipo: 'Cartas digitales con QR y webs para gastronomía',
-    titulo: 'Cartas digitales con QR y webs para restaurantes | NODO Digital',
-    descripcion: 'Cartas digitales con QR para restaurantes, cafeterías y hamburgueserías: legibles en cualquier celular, fáciles de actualizar y con pedido por WhatsApp.',
+    titulo: 'Cartas y menús digitales con QR para restaurantes | NODO Digital',
+    descripcion: 'Cartas y menús digitales con QR para restaurantes, cafeterías y bares: legibles en cualquier celular, fáciles de actualizar y con pedido por WhatsApp.',
     h1: 'Cartas digitales con QR y pedidos para gastronomía',
     intro: 'Para restaurantes, cafeterías, hamburgueserías, pizzerías y pastelerías. Una carta que se abre desde el QR de la mesa y se lee bien en cualquier celular, o una web que además toma pedidos con el total a la vista.',
     linea: 'Carta por QR, pedido con adicionales y la web del local.',
@@ -85,7 +104,7 @@ export const SERVICIOS = [
   {
     id: 'sistemas-web', nombre: 'Sistemas web a medida', corto: 'Sistemas web', tipo: 'Desarrollo de sistemas web a medida',
     titulo: 'Sistemas web a medida: turnos, pedidos y paneles | NODO Digital',
-    descripcion: 'Sistemas web para negocios: turnos y reservas, paneles de pedidos, registros y reportes, solo con las pantallas que tu equipo va a usar.',
+    descripcion: 'Sistemas web para negocios: turnos, citas y reservas online, paneles de pedidos, registros y reportes, solo con las pantallas que tu equipo va a usar.',
     h1: 'Sistemas web a medida para ordenar tu negocio',
     intro: 'Cuando la agenda está en el chat, los pedidos en un cuaderno y los datos en planillas sueltas. Construimos sistemas web con las pantallas que tu equipo usa de verdad: turnos, pedidos, clientes, estados y reportes.',
     linea: 'Turnos, paneles, registros y reportes, solo con lo que vas a usar.',
@@ -137,8 +156,29 @@ export const SERVICIOS = [
     ],
     q: 'encontrar', rel: ['diseno-web', 'landing-pages'],
   },
+  {
+    // Clientes de otros países (pedido de NODO, 26/12/2026). Una sola página para todos: no se hacen copias por país.
+    id: 'diseno-web-a-distancia', nombre: 'Diseño web a distancia', corto: 'Diseño web a distancia', tipo: 'Diseño y desarrollo web a distancia',
+    titulo: 'Diseño web a distancia: España y Latinoamérica | NODO Digital',
+    descripcion: 'Diseñadores web en Argentina para negocios de España, Latinoamérica, Estados Unidos y otros países. Todo a distancia, en español o inglés.',
+    h1: 'Diseño web a distancia para negocios de cualquier país',
+    intro: 'Somos un equipo de dos personas en Buenos Aires. Hacemos páginas web, tiendas online y sistemas a distancia para negocios de España, Latinoamérica, Estados Unidos y el resto del mundo. Hablas siempre con quien hace tu web.',
+    linea: 'Para negocios de España, Latinoamérica, Estados Unidos y otros países.',
+    paraQuien: ['Negocios de España o Latinoamérica que buscan diseñador web y no necesitan reunirse en persona', 'Negocios de Estados Unidos y Europa que atienden en español, en inglés o en los dos idiomas', 'Emprendedores que viven afuera y prefieren trabajar en su idioma', 'Estudios y profesionales que venden o atienden en más de un país'],
+    opciones: [['Una web en tu idioma', 'En español o en inglés, con las palabras que usan tus clientes: turno o cita, celular o móvil, carta o menú.'], ['Una web en dos idiomas', 'Cada página en español y en inglés, enlazadas entre sí para que los buscadores muestren la que corresponde.'], ['Tienda o sistema', 'Con la moneda y los datos de tu país. Ver <a href="/servicios/tiendas-online/">tiendas online</a> y <a href="/servicios/sistemas-web/">sistemas web</a>.']],
+    incluye: ['Todo el proceso a distancia, de la primera charla a la publicación', 'Propuesta por escrito con alcance, tiempos y precio antes de empezar', 'Trato directo con quien diseña y programa, en español o en inglés', 'Pago en dos etapas: 50 % para empezar y 50 % antes de publicar', 'Dominio registrado a tu nombre'],
+    ej: ['nativa', 'gloria', 'cava'],
+    preguntas: [
+      ['¿Qué diferencia horaria hay?', 'Buenos Aires está en UTC-3 todo el año. Según la época, vamos 4 o 5 horas detrás de España, 1 o 2 delante de Nueva York y 3 delante de Ciudad de México.'],
+      ['¿Cuánto cuesta una página web si estoy en otro país?', 'Depende de lo que haya que construir, igual que para un negocio de Argentina. La moneda y la forma de pago quedan escritas en la propuesta, antes de empezar.'],
+      ['¿Cómo nos comunicamos?', 'Por WhatsApp o por correo, en español o en inglés. Nos cuentas qué necesita tu negocio y seguimos el proyecto por el mismo medio.'],
+      ['¿Quién se ocupa de los textos legales?', 'Cada país pide los suyos. Los publicamos en tu web, pero el contenido lo tiene que dar o revisar un profesional de tu país.'],
+      ['¿Me garantizan aparecer en Google en mi país?', 'No. Nadie puede garantizarlo. Dejamos la web clara, rápida y con la base técnica para que los buscadores entiendan qué haces y dónde trabajas.'],
+    ],
+    q: 'mostrar', rel: ['diseno-web', 'tiendas-online', 'rediseno-web'],
+  },
 ];
 
 export const servicio = id => SERVICIOS.find(s => s.id === id);
 // Para qué solución de /soluciones/ sirve cada servicio: enlaces internos en las dos direcciones.
-export const SERV_DE_SOL = { encontrar: ['presencia-local', 'landing-pages'], mostrar: ['diseno-web', 'landing-pages'], vender: ['tiendas-online', 'cartas-digitales'], organizar: ['sistemas-web'], automatizar: ['sistemas-web'] };
+export const SERV_DE_SOL = { encontrar: ['presencia-local', 'landing-pages'], mostrar: ['diseno-web', 'rediseno-web'], vender: ['tiendas-online', 'cartas-digitales'], organizar: ['sistemas-web'], automatizar: ['sistemas-web'] };

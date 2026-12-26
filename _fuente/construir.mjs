@@ -90,8 +90,9 @@ const organizacion = {
   email: 'hola@nododigital.com.ar', telephone: '+54 9 11 3070-0900',
   contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+54 9 11 3070-0900', availableLanguage: ['es', 'en'] },
   // Zona confirmada por NODO el 23/12/2026: encuentros en CABA y Gran Buenos Aires; a distancia con el resto de la Argentina y otros países. Sin oficina abierta al público.
-  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' }, { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' }],
-  knowsAbout: ['Diseño web', 'Desarrollo web', 'Tiendas online', 'Cartas digitales', 'Sistemas web a medida', 'SEO local'],
+  areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' }, { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' },
+    ...['España', 'Estados Unidos', 'México', 'Uruguay', 'Chile', 'Colombia', 'Perú', 'Reino Unido', 'Irlanda', 'Canadá'].map(name => ({ '@type': 'Country', name }))],
+  knowsAbout: ['Diseño web', 'Desarrollo web', 'Rediseño web', 'Tiendas online', 'Cartas digitales', 'Sistemas web a medida', 'SEO local'],
 };
 function grafo(id, p, L) {
   const url = `${SITIO}${p.ruta}`, g = [], t = L.texto, org = { ...organizacion, description: t(organizacion.description), areaServed: organizacion.areaServed.map(a => ({ ...a, name: t(a.name) })), knowsAbout: organizacion.knowsAbout.map(t) };
@@ -117,7 +118,8 @@ const idioma = (h, p, L) => {
 };
 // Términos y privacidad en inglés avisan que son una traducción y enlazan el original.
 const avisoLegal = (id, L) => L.id === 'en' && ['terminos', 'privacidad'].includes(id) ? `<p class="leg__nota">This is an English translation of the original text in Spanish. <a href="${paginas[id].ruta}" hreflang="es" data-idioma>Read the original</a>.</p>` : '';
-const alternas = p => { const es = p.original ?? p.ruta, en = INGLES.RUTAS[es]; return en ? [['es', es], ['en', en], ['x-default', es]] : []; };
+// x-default va al inglés: es lo que Google muestra a quien no busca en castellano ni en inglés (por ejemplo, en Alemania o Francia).
+const alternas = p => { const es = p.original ?? p.ruta, en = INGLES.RUTAS[es]; return en ? [['es', es], ['en', en], ['x-default', en]] : []; };
 
 const doc = (id, p, L) => `<!doctype html>
 <html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">

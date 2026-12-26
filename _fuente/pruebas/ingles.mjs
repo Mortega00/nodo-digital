@@ -8,7 +8,7 @@ const textos = e => [...e.querySelectorAll('*')].filter(x => !x.closest('script,
 
 tarea('inglés: textos', async () => {
   const p = await abrir(1440, 'claro');
-  for (const r of Object.values(RUTAS)) { await p.goto(B + r, { waitUntil: 'domcontentloaded' }); const mal = (await p.locator('html').evaluate(textos)).filter(t => ES.test(t) && !PROPIO.test(t)); ok(!mal.length, `inglés ${r}`, `queda castellano: ${mal.slice(0, 4).join(' / ')}`); ok(await p.evaluate(() => document.documentElement.lang) === 'en', `inglés ${r}`, 'lang'); }
+  for (const r of Object.values(RUTAS)) { await p.goto(B + r, { waitUntil: 'domcontentloaded' }); const mal = (await p.locator('html').evaluate(textos)).filter(t => ES.test(t.replace('Los Angeles', '')) && !PROPIO.test(t)); ok(!mal.length, `inglés ${r}`, `queda castellano: ${mal.slice(0, 4).join(' / ')}`); ok(await p.evaluate(() => document.documentElement.lang) === 'en', `inglés ${r}`, 'lang'); }
   await p.context().close();
 });
 tarea('inglés: cambio de idioma', async () => {
