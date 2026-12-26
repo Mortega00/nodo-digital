@@ -70,6 +70,13 @@ export const ACUERDO = [
   ['Después de la entrega', 'Queda funcionando y te mostramos cómo usarlo. Si queres acompañamiento, el mantenimiento se acuerda aparte: cambios, contenido nuevo y gestión técnica.'],
 ];
 
+// Lo que más se pregunta antes de contratar, en tres líneas para la portada. Resume ACUERDO: no agrega condiciones.
+export const TRATO = [
+  ['Precio por escrito', 'Con alcance y tiempos. No cambia sin que lo hablemos.'],
+  ['Pago en dos partes', 'Lo habitual: 50 % para empezar y 50 % cuando lo apruebas.'],
+  ['Todo a tu nombre', 'El dominio queda registrado con tus datos.'],
+];
+
 export const PASOS = [
   ['Charlamos', 'Nos contas del negocio y qué queres resolver. No hace falta traer nada definido.'],
   ['Te proponemos', 'Alcance, tiempos y precio por escrito. Elegimos juntos la opción más simple que funcione.'],

@@ -5,6 +5,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { b, B, NAV, PROD, PAGS, ANCHOS, rapido, abrir, ok, revisar, teclado, enlaces, fallas, cuenta, tarea, sola, correr } from './comun.mjs';
 import './demos.mjs';
+import './ingles.mjs';
 import { PAGS_AL, ANCHOS_AL, medir } from './alineacion.mjs';
 
 // 1. Cada página en cada ancho y tema: desborde, imágenes, objetivos táctiles, movimiento reducido, SEO, axe y consola.
@@ -18,6 +19,7 @@ tarea('Selector de necesidades', async () => { // Selector de necesidades
   ok((await visibles()).join() === 'encontrar', d, 'arranca con más de un panel');
   await p.focus('#nt-encontrar'); await p.keyboard.press('ArrowDown'); ok((await visibles()).join() === 'mostrar', d, 'la flecha no cambia de opción');
   await p.keyboard.press('End'); await p.waitForTimeout(400); ok((await visibles()).join() === 'nose' && await p.isVisible('#np-nose .nodi'), d, 'Fin no llega a NODI');
+  ok(await p.locator('[data-panel] a.btn[href^="/contacto/?q="]').count() === 6, d, 'alguna necesidad no tiene su botón al contacto');
   await p.click('#nt-turnos'); await p.click('#np-turnos [data-ir-demo]'); await p.waitForSelector('#dm-barber[data-lista]'); ok(await p.isVisible('#dm-barber [data-lado=cliente]') && await p.locator('.dm:visible').count() === 1, d, '"Probarlo acá" no abre la barbería');
   await p.context().close();
 });
@@ -99,6 +101,23 @@ for (const [u, fecha, espera] of [['/?temporada=ninguna', null, false], ['/?temp
   ok((s.t === 'navidad') === espera, d, `temporada ${s.t}`); ok(espera ? s.n === 'none' && s.g !== 'none' : s.n !== 'none' && s.g === 'none', d, `logo equivocado ${JSON.stringify(s)}`);
   await p.context().close();
 });
+tarea('Portada comercial', async () => { // Un bloque por idea, en este orden, y lo que se mudó sigue en su página
+  const d = 'portada comercial', p = await abrir(390, 'claro'); await p.goto(B + '/');
+  ok(await p.$$eval('main > section', l => l.map(s => s.id || s.className.split(' ').pop()).join()) === 'hero,necesidad,proyectos,cli,ejemplos,como,contacto', d, 'cambió el orden de los bloques');
+  ok(await p.locator('#soluciones').count() === 1 && await p.locator('.trato li').count() === 3, d, 'falta el ancla de soluciones o las tres condiciones');
+  // 26/12/2026: la portada medía 18 pantallas de celular. Este tope evita que vuelva a crecer sin que se note.
+  const alto = await p.evaluate(() => document.documentElement.scrollHeight / innerHeight); ok(alto < 9.5, d, `la portada volvió a crecer: ${alto.toFixed(1)} pantallas`);
+  // «Hablemos» en la cabecera: aparece al bajar, lleva al contacto y no está en la propia página de contacto.
+  const cta = p.locator('.cab__cta'); ok(!await cta.isVisible(), d, 'el botón de la cabecera compite con los de la portada'); await p.evaluate(() => scrollTo({ top: 900, behavior: 'instant' })); await p.waitForTimeout(400); ok(await cta.isVisible(), d, 'el contacto de la cabecera no aparece al bajar');
+  // La vista previa del mensaje aparece recién cuando hay algo escrito.
+  ok(!await p.isVisible('.f__vista'), d, 'la vista previa vacía ocupa lugar'); await p.fill('#nombre', 'Ana'); ok(await p.isVisible('.f__vista'), d, 'la vista previa no aparece');
+  await cta.click(); await p.waitForURL('**/contacto/'); ok(!await p.locator('.cab__cta').isVisible(), d, 'se repite en contacto'); await p.context().close();
+});
+tarea('Soluciones: detalles plegados', async () => {
+  const d = 'soluciones plegadas', p = await abrir(390, 'claro'); await p.goto(B + '/soluciones/', { waitUntil: 'networkidle' }); const v = () => p.$$eval('[data-pliega]', l => l.map(x => +x.open).join(''));
+  ok(await v() === '00000', d, 'en el celular arrancan abiertos'); await p.locator('[data-pliega] summary').first().click(); ok(await v() === '10000' && await p.getByText('ve que cubris su zona').isVisible(), d, 'no se abren');
+  await p.setViewportSize({ width: 1280, height: 800 }); await p.waitForTimeout(150); ok(await v() === '11111', d, 'en computadora queda contenido escondido'); await p.context().close();
+});
 tarea('Menú de celular', async () => { // Menú de celular
   const d = 'menú', p = await abrir(390, 'claro'); await p.goto(B + '/soluciones/'); await p.click('[data-abre-menu]');
   ok(await p.isVisible('dialog[data-menu]') && await p.evaluate(() => document.querySelector('dialog[data-menu]').contains(document.activeElement)), d, 'no abre o el foco no entra');
@@ -177,7 +196,7 @@ tarea('Legales', async () => { // Legales, preguntas y rutas heredadas
   await p.goto(B + '/admin.html'); ok((await p.content()).includes('noindex'), d, 'admin sin noindex');
   await p.context().close();
 });
-tarea('enlaces', async () => { const p = await abrir(1440, 'claro'); await enlaces(p, [...PAGS, '/casos/nativa-estetica/', '/servicios/diseno-web/', '/servicios/presencia-local/']); await p.context().close(); });
+tarea('enlaces', async () => { const p = await abrir(1440, 'claro'); await enlaces(p, [...PAGS, '/casos/nativa-estetica/', '/servicios/diseno-web/', '/servicios/presencia-local/', '/en/case-studies/nativa-estetica/']); await p.context().close(); });
 
 for (const w of rapido ? [390, 1440] : ANCHOS_AL) tarea(`alineación ${w}`, async () => { const p = await abrir(w, 'claro'); for (const r of PAGS_AL) { await p.goto(B + r, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(80); const m = await medir(p); ok(!m.length, `${r} ${w} alineación`, m.join(' / ')); } await p.context().close(); });
 

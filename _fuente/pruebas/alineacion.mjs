@@ -1,6 +1,8 @@
 // Alineación: el contenido de cada sección empieza en el mismo eje (el del contenedor) y termina dentro de él.
 // Uso: node _fuente/pruebas/alineacion.mjs   (con el servidor en marcha). Lo corre también probar.mjs.
-export const PAGS_AL = ['/', '/soluciones/', '/servicios/', '/servicios/diseno-web/', '/servicios/landing-pages/', '/servicios/tiendas-online/', '/servicios/cartas-digitales/', '/servicios/sistemas-web/', '/servicios/mantenimiento-web/', '/servicios/presencia-local/', '/proyectos/', '/casos/nativa-estetica/', '/como-trabajamos/', '/contacto/', '/preguntas/'];
+import { RUTAS } from '../idiomas/en.mjs';
+const EN_AL = Object.values(RUTAS).filter(r => !/terms|privacy/.test(r));
+export const PAGS_AL = ['/', '/soluciones/', '/servicios/', '/servicios/diseno-web/', '/servicios/landing-pages/', '/servicios/tiendas-online/', '/servicios/cartas-digitales/', '/servicios/sistemas-web/', '/servicios/mantenimiento-web/', '/servicios/presencia-local/', '/proyectos/', '/casos/nativa-estetica/', '/como-trabajamos/', '/contacto/', '/preguntas/', ...EN_AL];
 export const ANCHOS_AL = [320, 390, 768, 1024, 1280, 1366, 1440, 1600, 1920];
 export const medir = p => p.evaluate(() => {
   const raiz = getComputedStyle(document.documentElement), aPx = v => { const e = document.createElement('div'); e.style.cssText = `position:absolute;width:${v}`; document.body.append(e); const w = e.getBoundingClientRect().width; e.remove(); return w; };
