@@ -15,9 +15,9 @@ if (intro && raiz.dataset.intro === 'si') {
   document.addEventListener('visibilitychange', fin);
 } else if (intro) intro.hidden = true;
 
-// Cabecera: una línea aparece cuando la página baja.
+// Cabecera: una línea aparece cuando la página baja. En el celular, «Hablemos» aparece al pasar los botones de la portada.
 const cab = $('[data-cab]');
-if (cab) { const v = () => cab.toggleAttribute('data-baja', scrollY > 8); addEventListener('scroll', v, { passive: true }); v(); }
+if (cab) { const v = () => { cab.toggleAttribute('data-baja', scrollY > 8); cab.toggleAttribute('data-pide', scrollY > 480); }; addEventListener('scroll', v, { passive: true }); v(); }
 
 // La N de la cabecera, como en el sitio publicado: flota; en la portada un toque la hace girar y sube al inicio;
 // en otra página gira y se da vuelta antes de volver a la portada. Con movimiento reducido, sin giro.
@@ -124,20 +124,15 @@ export function pestanas(lista, alCambiar) {
   return i => elegir(tabs[i]);
 }
 
-// Selector de necesidades. En el celular se ve un dispositivo por vez, grande; el interruptor elige cuál.
+// Selector de necesidades.
 const sel = $('[data-selector]');
 if (sel) {
   pestanas($('[role=tablist]', sel), t => { for (const p of $$('[data-panel]', sel)) p.toggleAttribute('data-oculto', p.id !== t.getAttribute('aria-controls')); });
-  const ps = $('[data-disp-ver]', sel);
-  for (const b of $$('[data-disp]', sel)) b.addEventListener('click', () => { ps.dataset.dispVer = b.dataset.disp; for (const x of $$('[data-disp]', sel)) x.setAttribute('aria-pressed', x === b); });
 }
 
-// Soluciones: el foco de luz sigue al cursor solo en esta lista.
-const foco = $('[data-foco]');
-if (foco && matchMedia('(hover: hover) and (pointer: fine)').matches) foco.addEventListener('pointermove', e => {
-  const i = e.target.closest('.sol__i'); if (!i) return;
-  const r = i.getBoundingClientRect(); i.style.setProperty('--x', `${e.clientX - r.left}px`); i.style.setProperty('--y', `${e.clientY - r.top}px`);
-});
+// Detalles de cada solución: abiertos en computadora, plegados en el celular.
+const pliegues = $$('details[data-pliega]');
+if (pliegues.length) { const ancho = matchMedia('(min-width:48rem)'), v = () => { for (const d of pliegues) d.open = ancho.matches; }; ancho.addEventListener('change', v); v(); }
 
 // Ejemplos: se cargan cuando la sección se acerca.
 const demos = $('[data-demos]');
@@ -221,7 +216,7 @@ if (f) {
   $('button', ref).addEventListener('click', () => { deDemo(null); n.focus(); });
   // En las páginas de servicio el mensaje dice por cuál consulta la persona (data-servicio).
   const msj = () => { const e = $$('[name=q]:checked', f).map(x => x.value); return `Hola, soy ${n.value.trim() ? n.value.trim() + '.' : '…'}${f.dataset.servicio ? `\nConsulto por: ${f.dataset.servicio.toLowerCase()}.` : ''}${f.dataset.demo ? `\nProbé el ejemplo de ${f.dataset.demo}.` : ''}${e.length ? `\nQuiero: ${e.join(', ')}.` : ''}${t.value.trim() ? `\n${t.value.trim()}` : ''}`; };
-  const ver = () => { sal.textContent = msj(); if (n.value.trim()) { er.textContent = ''; n.removeAttribute('aria-invalid'); } };
+  const ver = () => { sal.textContent = msj(); f.toggleAttribute('data-vacia', !n.value.trim() && !t.value.trim() && !f.dataset.demo && !$('[name=q]:checked', f)); if (n.value.trim()) { er.textContent = ''; n.removeAttribute('aria-invalid'); } };
   const poner = e => { btn.dataset.estado = e; btn.setAttribute('aria-busy', e === 'enviando'); for (const s of $$('span[data-e]', btn)) s.toggleAttribute('data-ver', s.dataset.e === e); };
   f.addEventListener('input', () => { ver(); if (btn.dataset.estado !== 'listo') poner('listo'); });
   ver();

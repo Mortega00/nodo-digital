@@ -1,7 +1,7 @@
 // Propuesta H, NODO Digital Integral. Todas las rutas son relativas y todos los recursos viven en recursos/:
 // la carpeta generada funciona sola, sin el servidor del laboratorio.
 import { readFileSync } from 'node:fs';
-import { WA, PALABRAS, CINTA, NECESIDADES, CAPACIDADES, SOLUCIONES, ACUERDO, PASOS, PREGUNTAS, EQUIPO, PROYECTOS, proyecto, SOL_DE, CLIENTES, DEMOS, PREGUNTAS_PAG, CATEGORIAS, CAT_DE, ORIGEN, destino } from './datos.mjs';
+import { WA, PALABRAS, CINTA, NECESIDADES, CAPACIDADES, SOLUCIONES, ACUERDO, TRATO, PASOS, PREGUNTAS, EQUIPO, PROYECTOS, proyecto, SOL_DE, CLIENTES, DEMOS, PREGUNTAS_PAG, CATEGORIAS, CAT_DE, ORIGEN, destino } from './datos.mjs';
 import { SERVICIOS as OFERTA, servicio, SERV_DE_SOL } from './servicios.mjs';
 
 const R = '/sitio/recursos';
@@ -53,8 +53,8 @@ export const marco = (act, cuerpo) => `<header class="cab" data-cab><div class="
 </div></footer>
 ${EQUIPO.map(perfil).join('')}${visor}`;
 
-// Cabeza de sección
-const cabeza = (id, eti, titulo, bajada = '', h = 'h2') => `<header class="sec__cab"><p class="eti">${eti}</p><${h} class="h2" id="${id}">${titulo}</${h}>${bajada ? `<p class="baj">${bajada}</p>` : ''}</header>`;
+// Cabeza de sección: el título dice de qué se trata, sin una etiqueta encima que lo repita (26/12/2026).
+const cabeza = (id, titulo, bajada = '', h = 'h2') => `<header class="sec__cab"><${h} class="h2" id="${id}">${titulo}</${h}>${bajada ? `<p class="baj">${bajada}</p>` : ''}</header>`;
 
 // 1. Portada: los hilos ocupan todo el fondo, detrás del título y las acciones, en computadora y en el celular.
 // Sin N gigante ni botón flotante: el movimiento se controla desde el pie ("Pausar animaciones") y respeta el movimiento reducido.
@@ -68,28 +68,27 @@ const hero = `<section class="hero" aria-labelledby="t-hero" data-hero>
 </section>
 <div class="cinta" data-cinta><div class="cinta__v"><ul>${CINTA.map(t => `<li>${t}</li>`).join('')}</ul><ul aria-hidden="true">${CINTA.map(t => `<li>${t}</li>`).join('')}</ul></div></div>`;
 
-// 2. Selector de necesidades. En computadora, la escena grande con los dos dispositivos.
-// En el celular, un solo dispositivo grande y un interruptor Celular / Computadora (arranca en celular, que es como lo va a ver su cliente).
+// 2. Selector de necesidades: el único bloque de la portada que explica qué hacemos. En computadora, la escena con los dos dispositivos;
+// en el celular, solo el celular, asomado. El botón principal lleva al contacto con la necesidad ya marcada.
 const panelNec = (n, i) => {
   const p = n.p && proyecto(n.p);
   const solo = p?.sinCelular;
   const vista = n.nodi
     ? `<div class="esc esc--nodi">${nodi('senala', 'NODI, la mascota de NODO, señalando hacia el formulario de contacto', '(min-width:62rem) 420px, 70vw', 883, 652)}</div>`
     : `<div class="esc${solo ? ' esc--solo' : ''}" data-esc><div class="ven"><div class="ven__b" aria-hidden="true"><i></i><i></i><i></i><span>${p.nombre}</span></div>${cap(p, { sizes: '(min-width:62rem) 50vw, 92vw', alt: `${p.nombre} en computadora`, eager: !i })}</div>${solo ? '' : `<div class="cel">${capCel(p, `${p.nombre} en el celular`, !i)}</div>`}</div>`;
-  const pie = n.nodi ? '' : `<p class="nec__ej">Ejemplo: <strong>${p.nombre}</strong>, ${p.que.toLowerCase()}.${p.tipo === 'demo' ? ' Negocio inventado para mostrar cómo funcionaría.' : p.tipo === 'producto' ? ' Herramienta propia de NODO.' : ''}</p>`;
-  const accion = n.nodi ? `<a class="btn" href="/contacto/?q=nose">Contanos tu caso</a>` : n.demo ? `<a class="btn btn--li" href="#ejemplos" data-ir-demo="${n.demo}">Probarlo acá ${flecha}</a>` : `<a class="btn btn--li" href="/soluciones/#${n.sol}">Cómo lo resolvemos ${flecha}</a>`;
+  const pie = n.nodi ? '' : `<p class="nec__ej">Ejemplo: <strong>${p.nombre}</strong>.${p.tipo === 'demo' ? ' Negocio inventado.' : p.tipo === 'producto' ? ' Herramienta propia de NODO.' : ''}</p>`;
+  const accion = `<a class="btn" href="/contacto/?q=${n.id}">${n.nodi ? 'Contanos tu caso' : 'Quiero esto'}</a>${n.nodi ? '' : n.demo ? `<a class="btn btn--li" href="#ejemplos" data-ir-demo="${n.demo}">Probarlo acá ${flecha}</a>` : `<a class="btn btn--li" href="/soluciones/#${n.sol}">Cómo lo resolvemos ${flecha}</a>`}`;
   return `<div class="nec__p${solo || n.nodi ? ' nec__p--uno' : ''}" role="tabpanel" id="np-${n.id}" aria-labelledby="nt-${n.id}" data-panel="${n.id}"${i ? ' data-oculto' : ''}>${vista}<div class="nec__x"><h3>${n.titulo}</h3><p>${n.texto}</p><ul class="tilde">${n.hace.map(h => `<li>${h}</li>`).join('')}</ul>${pie}<div class="acc">${accion}</div></div></div>`;
 };
-const necesidad = `<section class="sec nec" aria-labelledby="t-nec" id="necesidad">${cabeza('t-nec', 'Empezá por acá', '¿Qué queres resolver?', 'Elegí lo que más se parezca a tu caso y mirá cómo podría verse.')}
+const necesidad = `<section class="sec nec" aria-labelledby="t-nec" id="necesidad"><span id="soluciones"></span>${cabeza('t-nec', '¿Qué queres resolver?', 'Hacemos webs, tiendas, turnos y sistemas a medida. Elegí lo que más se parezca a tu caso.')}
 <div class="nec__g" data-selector><div class="nec__tabs" role="tablist" aria-label="Lo que queres resolver">${NECESIDADES.map((n, i) => `<button type="button" role="tab" id="nt-${n.id}" aria-controls="np-${n.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}>${n.boton}</button>`).join('')}</div>
-<div class="nec__disp" role="group" aria-label="Ver en"><button type="button" aria-pressed="true" data-disp="cel">Celular</button><button type="button" aria-pressed="false" data-disp="pc">Computadora</button></div>
-<div class="nec__ps" data-disp-ver="cel">${NECESIDADES.map(panelNec).join('')}</div></div></section>`;
+<div class="nec__ps">${NECESIDADES.map(panelNec).join('')}</div></div></section>`;
 
-// 3. Soluciones. En la portada, una lista que se abre; en su página, completas.
-const solDetalle = s => `<dl class="sol__d"><div><dt>Qué problema resuelve</dt><dd>${s.problema}</dd></div><div><dt>Qué podemos hacer</dt><dd><ul class="tilde">${s.hacemos.map(h => `<li>${h}</li>`).join('')}</ul></dd></div><div><dt>Cómo podría funcionar</dt><dd>${s.funciona}</dd></div><div><dt>Para empezar</dt><dd>${s.empezar}</dd></div></dl>${s.nota ? `<p class="sol__n">${s.nota}</p>` : ''}`;
+// 3. Soluciones, completas en su página. En el celular, cómo funcionaría y qué hace falta quedan plegados (app.js los cierra; sin JavaScript se leen abiertos).
+const par = l => `<dl class="sol__d">${l.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
+const solDetalle = s => `${par([['Qué problema resuelve', s.problema], ['Qué podemos hacer', `<ul class="tilde">${s.hacemos.map(h => `<li>${h}</li>`).join('')}</ul>`]])}
+<details class="sol__mas" data-pliega open><summary>Cómo funciona y qué hace falta</summary>${par([['Cómo podría funcionar', s.funciona], ['Para empezar', s.empezar]])}${s.nota ? `<p class="sol__n">${s.nota}</p>` : ''}</details>`;
 const capacidades = `<div class="capa"><p>Lo que construimos</p><ul>${CAPACIDADES.map(c => `<li>${c}</li>`).join('')}</ul></div>`;
-const solucionesInicio = `<section class="sec" aria-labelledby="t-sol" id="soluciones">${cabeza('t-sol', 'Soluciones', 'Lo que tu negocio necesita, sin nombres raros', 'No hace falta saber qué es una landing o un sistema de gestión. Buscá lo que queres lograr.')}${capacidades}
-<div class="sol" data-foco>${SOLUCIONES.map((s, i) => `<details class="sol__i" name="sol"${i ? '' : ' open'}><summary><span class="sol__num">0${i + 1}</span><span class="sol__t"><strong>${s.titulo}</strong><span>${s.bajada}</span></span></summary>${solDetalle(s)}<a class="lk" href="/soluciones/#${s.id}">Ver ejemplos de esto ${flecha}</a></details>`).join('')}</div></section>`;
 
 // 4. «Probalo acá». Ocho ejemplos con lo que ve el cliente y lo que ve el negocio, conectados. Acá va solo el selector y el marco:
 // cada demo se dibuja en el navegador cuando se elige (_fuente/demos/).
@@ -97,7 +96,7 @@ const vista = d => d.id === 'almas' ? `<img class="sel__firma" src="${R}/demos/m
 const demo = (d, i) => `<div class="dm" id="dm-${d.id}" role="tabpanel" aria-labelledby="et-${d.id}"${i ? ' hidden' : ''}><div class="dm__b"><div><h3>${d.nombre}</h3><p>${d.linea}</p></div><div class="dm__ac"><a class="lk" href="/servicios/${d.serv}/">${servicio(d.serv).corto}</a><button type="button" class="dm__re" data-reiniciar disabled>Empezar de nuevo</button></div></div>
 <div class="dm__caja"></div>
 <div class="dm__cta" hidden><p><strong>¿Te gustaría algo así para tu negocio?</strong> ${d.cta}</p><a class="btn btn--s" href="#contacto" data-cta-demo="${d.nombre}" data-q="${d.q}" data-ref="${d.ref}">Contanos tu idea</a></div></div>`;
-const ejemplos = `<section class="sec ejs" aria-labelledby="t-ej" id="ejemplos">${cabeza('t-ej', 'Probalo acá', 'Lo que ve tu cliente, y lo que ves vos', 'Elegí un negocio, usalo como si fueras cliente y miralo llegar al panel. Son datos inventados: no se compra ni se reserva nada.')}
+const ejemplos = `<section class="sec ejs" aria-labelledby="t-ej" id="ejemplos">${cabeza('t-ej', 'Probalo como si fueras tu cliente', 'Elegí un negocio y usalo. Del otro lado ves cómo le llega a quien atiende. No se compra ni se reserva nada.')}
 <div data-demos><div class="sel" role="tablist" aria-label="Qué ejemplo probar">${DEMOS.map((d, i) => `<button type="button" role="tab" id="et-${d.id}" aria-controls="dm-${d.id}" data-demo="${d.id}" aria-selected="${!i}"${i ? ' tabindex="-1"' : ''}><span class="sel__i${d.id === 'almas' ? ' sel__i--almas' : ''}">${vista(d)}</span><b>${d.nombre}</b><span>${d.rubro}</span></button>`).join('')}</div>
 ${DEMOS.map(demo).join('')}<noscript><p class="baj">Para usar los ejemplos hace falta activar JavaScript.</p></noscript></div></section>`;
 
@@ -113,17 +112,17 @@ const clientes = `<section class="sec cli" aria-labelledby="t-cli"><h2 class="cl
 
 // 5. Proyectos: imágenes grandes, sin etiquetas que compitan. Lo que es cada uno lo dice su ficha.
 const tarjeta = (p, { grande, sizes, eager } = {}) => `<a class="tj${grande ? ' tj--g' : ''}" href="/proyectos/?p=${p.id}" data-ficha="${p.id}" data-item data-cat="${CAT_DE[p.id]}" style="--c:${p.color}"><span class="tj__v">${cap(p, { sizes: sizes ?? (grande ? '(min-width:62rem) 48vw, 92vw' : '(min-width:62rem) 24vw, (min-width:40rem) 46vw, 92vw'), alt: '', eager })}</span><span class="tj__t"><strong>${p.nombre}</strong><span class="tj__m">${meta(p)}</span></span><span class="tj__l">${p.linea}</span></a>`;
-const proyectosInicio = `<section class="sec" aria-labelledby="t-pro" id="proyectos">${cabeza('t-pro', 'Proyectos', 'Algunas cosas que hicimos', 'Webs, tiendas, demos y herramientas propias. Tocá uno para ver qué resuelve y probarlo cuando se puede.')}
+const proyectosInicio = `<section class="sec" aria-labelledby="t-pro" id="proyectos">${cabeza('t-pro', 'Algunas cosas que hicimos', 'Trabajos para clientes, demos y herramientas propias. Tocá uno para ver qué resuelve.')}
 <div class="tjs tjs--ini">${['plancha', 'miga'].map(id => tarjeta(proyecto(id), { grande: true })).join('')}${['nativa', 'horno', 'gomeria', 'bloc'].map(id => tarjeta(proyecto(id))).join('')}</div><p class="mas"><a class="btn btn--li" href="/proyectos/">Ver todos los proyectos ${flecha}</a></p></section>`;
 
 // 6. Cómo trabajamos y acuerdo claro.
 const pasos = `<ol class="pasos">${PASOS.map(([t, d], i) => `<li style="--i:${i}"><span class="pasos__n">${i + 1}</span><h3>${t}</h3><p>${d}</p></li>`).join('')}</ol>`;
 const acuerdo = () => `<dl class="acu">${ACUERDO.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>`;
-const comoInicio = `<section class="sec como" aria-labelledby="t-como" id="como">${cabeza('t-como', 'Cómo trabajamos', 'Primero entendemos qué necesitas. Después lo construimos.')}${pasos}</section>
-<section class="sec acuerdo" aria-labelledby="t-acu">${cabeza('t-acu', 'Acuerdo claro', 'Lo que conviene saber antes de empezar', 'Sin letra chica. Lo particular de cada proyecto queda escrito en su propuesta.')}${acuerdo()}<p class="mas"><a class="lk" href="/como-trabajamos/#preguntas">Más preguntas ${flecha}</a></p></section>`;
+const comoInicio = `<section class="sec como" aria-labelledby="t-como" id="como">${cabeza('t-como', 'Sabes el precio antes de empezar', 'Cuatro pasos, todo por escrito y las mismas personas de principio a fin.')}${pasos}
+<ul class="trato">${TRATO.map(([t, d]) => `<li><strong>${t}</strong><span>${d}</span></li>`).join('')}</ul><p class="mas"><a class="btn btn--li" href="/como-trabajamos/">Cómo trabajamos ${flecha}</a></p></section>`;
 
 // Quiénes somos: el mismo trato discreto del sitio publicado. Nombre y rol; la foto y la descripción, solo al abrir el perfil.
-const personas = `<section class="sec per" aria-labelledby="t-per" id="equipo"><div class="per__t"><p class="eti">Equipo NODO</p><h2 class="h2" id="t-per">Detrás de NODO</h2><p class="baj">Dos miradas complementarias para construir soluciones claras y útiles.</p></div>
+const personas = `<section class="sec per" aria-labelledby="t-per" id="equipo"><div class="per__t"><h2 class="h2" id="t-per">Detrás de NODO</h2><p class="baj">Dos miradas complementarias para construir soluciones claras y útiles.</p></div>
 <ul class="per__l">${EQUIPO.map(([id, n, r]) => `<li><button type="button" class="per__b" data-abre-perfil="${id}"><strong>${n}</strong><span>${r}</span><em>Conocer perfil ${flecha}</em></button></li>`).join('')}</ul></section>`;
 const preguntas = l => `<div class="faq">${l.map(([p, r]) => `<details name="faq"><summary>${p}</summary><p>${r}</p></details>`).join('')}</div>`;
 
@@ -131,8 +130,8 @@ const preguntas = l => `<div class="faq">${l.map(([p, r]) => `<details name="faq
 const OPC = NECESIDADES.map(n => [n.id, n.boton]);
 // Con un servicio (páginas /servicios/), la necesidad llega marcada y el mensaje dice desde qué servicio escribe la persona.
 export const contacto = (h = 'h2', sv) => `<section class="sec con" aria-labelledby="t-con" id="contacto"><span id="formulario"></span><span id="asesor"></span><div class="con__g">
-<div class="con__a"><p class="eti">Contacto</p><${h} class="h2" id="t-con">Contanos qué necesitas y vemos cómo resolverlo</${h}><p class="baj">Escribilo como te salga. Te responde una persona, no un bot.</p><p class="con__z">Nos encontramos en CABA y Gran Buenos Aires, y trabajamos a distancia con el resto del país y con otros países.</p>${nodi('telefono', 'NODI, la mascota de NODO, con un celular en la mano', '(min-width:62rem) 300px, 52vw', 720, 532)}</div>
-<form class="f" data-consulta${sv ? ` data-servicio="${sv.nombre}"` : ''} novalidate><fieldset><legend><span class="f__n">1</span>¿Qué te gustaría resolver?</legend><div class="chips">${OPC.map(([id, t]) => `<label><input type="checkbox" name="q" value="${t.toLowerCase()}" data-id="${id}"${sv?.q === id ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
+<div class="con__a"><${h} class="h2" id="t-con">Contanos qué necesitas y vemos cómo resolverlo</${h}><p class="baj">Escribilo como te salga. Te responde una persona, no un bot.</p><p class="con__z">Nos encontramos en CABA y Gran Buenos Aires, y trabajamos a distancia con el resto del país y con otros países.</p>${nodi('telefono', 'NODI, la mascota de NODO, con un celular en la mano', '(min-width:62rem) 300px, 52vw', 720, 532)}</div>
+<form class="f" data-vacia data-consulta${sv ? ` data-servicio="${sv.nombre}"` : ''} novalidate><fieldset><legend><span class="f__n">1</span>¿Qué te gustaría resolver?</legend><div class="chips">${OPC.map(([id, t]) => `<label><input type="checkbox" name="q" value="${t.toLowerCase()}" data-id="${id}"${sv?.q === id ? ' checked' : ''}><span>${t}</span></label>`).join('')}</div></fieldset>
 <label class="et" for="detalle"><span class="f__n">2</span>Tu idea en pocas palabras <span>(opcional)</span></label><textarea id="detalle" name="detalle" rows="3" maxlength="600" placeholder="Por ejemplo: tengo una pastelería y quiero tomar encargos sin responder uno por uno."></textarea>
 <label class="et" for="nombre"><span class="f__n">3</span>Tu nombre</label><input type="text" id="nombre" name="nombre" autocomplete="given-name" aria-describedby="er-nombre" required><p class="er" id="er-nombre" aria-live="polite"></p>
 <p class="f__ref" data-f-ref hidden><span></span><button type="button">Quitar</button></p>
@@ -163,8 +162,8 @@ const servicioPag = s => `<section class="sec cabp" aria-labelledby="t">${migas(
 <section class="sec solp" aria-labelledby="h-opc"><div class="solp__t"><h2 class="h2" id="h-opc">Qué podemos hacer</h2><p class="baj">Lo definimos con vos según cómo trabajas hoy. Lo particular de cada proyecto queda escrito en su propuesta.</p></div><div class="solp__d"><dl class="sol__d">${s.opciones.map(([t, d]) => `<div><dt>${t}</dt><dd>${d}</dd></div>`).join('')}</dl>
 <div class="srv__inc"><h3 class="f__vt">Qué puede incluir</h3>${lista(s.incluye)}</div></div></section>
 ${s.ej.length ? `<section class="sec solp" id="ejemplos-servicio" aria-labelledby="h-ej"><div class="solp__t"><h2 class="h2" id="h-ej">Ejemplos</h2><p class="baj">Trabajos para clientes y demos que armamos para mostrar cómo funcionaría cada idea. Cada uno dice cuál es.</p></div><div class="solp__d">${ejemplosMini(s.ej)}${s.demos ? `<div class="prb"><p class="f__vt">Para usar ahora</p><ul>${s.demos.map(k => DEMOS.find(d => d.id === k)).map(d => `<li><a href="/?demo=${d.id}#ejemplos"><img src="${R}/demos/${d.id === 'almas' ? 'marcas/almas-firma.svg' : `sel/${d.id}.webp`}" width="300" height="190" alt="" loading="lazy"><span><strong>${d.nombre}</strong>${d.linea}</span>${flecha}</a></li>`).join('')}</ul></div>` : ''}</div></section>` : ''}
-<section class="sec" aria-labelledby="h-faq">${cabeza('h-faq', 'Preguntas', `Lo que suelen preguntarnos sobre ${s.corto.toLowerCase()}`)}${preguntas(s.preguntas)}</section>
-<section class="sec" aria-labelledby="h-rel">${cabeza('h-rel', 'Seguí leyendo', 'También puede servirte')}<nav class="ind" aria-label="Otros servicios">${s.rel.map(servicio).map(r => `<a href="/servicios/${r.id}/">${r.nombre}</a>`).join('')}<a href="/como-trabajamos/">Cómo trabajamos</a><a href="/proyectos/">Todos los proyectos</a></nav></section>
+<section class="sec" aria-labelledby="h-faq">${cabeza('h-faq', `Lo que suelen preguntarnos sobre ${s.corto.toLowerCase()}`)}${preguntas(s.preguntas)}</section>
+<section class="sec" aria-labelledby="h-rel">${cabeza('h-rel', 'También puede servirte')}<nav class="ind" aria-label="Otros servicios">${s.rel.map(servicio).map(r => `<a href="/servicios/${r.id}/">${r.nombre}</a>`).join('')}<a href="/como-trabajamos/">Cómo trabajamos</a><a href="/proyectos/">Todos los proyectos</a></nav></section>
 ${contacto('h2', s)}`;
 
 const serviciosPag = `<section class="sec cabp" aria-labelledby="t">${migas([['Servicios']])}<p class="eti">Servicios</p><h1 class="h1 h1--p" id="t">Diseño web, tiendas, cartas digitales y sistemas a medida</h1><p class="baj">Lo que construimos para negocios, emprendedores y profesionales. Nos encontramos en CABA y Gran Buenos Aires, y trabajamos a distancia con el resto del país y con otros países. Si todavía no sabes qué te conviene, empezá por <a href="/soluciones/">lo que queres resolver</a>.</p></section>
@@ -179,14 +178,16 @@ const casoNativa = `<section class="sec cabp" aria-labelledby="t">${migas([['Pro
 <section class="sec solp" aria-labelledby="h-reto"><div class="solp__t"><h2 class="h2" id="h-reto">Qué había que ordenar</h2><p class="baj">La propuesta ya estaba. El desafío era hacerla más clara y fácil de recorrer antes de llegar a una consulta.</p></div><div class="solp__d"><dl class="sol__d"><div><dt>Muchos servicios</dt><dd>NATIVA ofrece tratamientos distintos. La web tenía que ayudar a verlos con claridad, sin abrumar.</dd></div><div><dt>Todo en un lugar</dt><dd>Servicios, propuesta, contacto y datos del espacio, ordenados y fáciles de encontrar.</dd></div><div><dt>Una base que crezca</dt><dd>Publicar algo útil y profesional hoy, sin cerrar la puerta a mejoras futuras.</dd></div></dl></div></section>
 <section class="sec solp" aria-labelledby="h-dec"><div class="solp__t"><h2 class="h2" id="h-dec">Decisiones del proyecto</h2></div><div class="solp__d"><dl class="sol__d"><div><dt>Primero los servicios</dt><dd>La propuesta se ordenó para entender qué ofrece NATIVA antes de consultar.</dd></div><div><dt>Primero el celular</dt><dd>La información se pensó para que siga clara en una pantalla chica.</dd></div><div><dt>El contacto a un paso</dt><dd>Encontrar la información y escribir tenía que ser un recorrido simple.</dd></div><div><dt>Una estética serena</dt><dd>Acompaña el bienestar y deja el contenido en primer plano.</dd></div></dl></div></section>
 <section class="sec solp" aria-labelledby="h-qued"><div class="solp__t"><h2 class="h2" id="h-qued">Qué quedó construido</h2><p class="baj">Una web no necesita ser enorme para ser útil.</p></div><div class="solp__d">${lista(['Sitio publicado, adaptado a celular, tablet y computadora', 'Tratamientos agrupados por tipo', 'Información del espacio y su propuesta', 'Recorridos claros hacia la reserva y la consulta', 'Publicación del sitio'])}</div></section>
-<section class="sec" aria-labelledby="h-rel">${cabeza('h-rel', 'Seguí leyendo', 'Servicios relacionados')}<nav class="ind" aria-label="Servicios relacionados"><a href="/servicios/diseno-web/">Diseño y desarrollo web</a><a href="/servicios/presencia-local/">Presencia local</a><a href="/proyectos/">Todos los proyectos</a></nav></section>
+<section class="sec" aria-labelledby="h-rel">${cabeza('h-rel', 'Servicios relacionados')}<nav class="ind" aria-label="Servicios relacionados"><a href="/servicios/diseno-web/">Diseño y desarrollo web</a><a href="/servicios/presencia-local/">Presencia local</a><a href="/proyectos/">Todos los proyectos</a></nav></section>
 ${contacto('h2', servicio('diseno-web'))}`;
 
 const noEncontrada = `<section class="sec cabp" aria-labelledby="t"><p class="eti">Error 404</p><h1 class="h1 h1--p" id="t">No encontramos esta página</h1><p class="baj">Puede que la dirección haya cambiado o tenga un error. Estas son las secciones principales.</p>
 <nav class="ind" aria-label="Secciones"><a href="/">Inicio</a><a href="/servicios/">Servicios</a><a href="/soluciones/">Soluciones</a><a href="/proyectos/">Proyectos</a><a href="/contacto/">Contacto</a></nav></section>`;
 
 // Páginas
-const inicio = hero + necesidad + solucionesInicio + ejemplos + proyectosInicio + clientes + comoInicio + personas + contacto();
+// La portada cuenta una sola cosa por bloque: qué necesitas, qué hicimos, para quién, probalo, cómo se contrata, escribinos.
+// El detalle de cada solución vive en /soluciones/; el acuerdo completo, el equipo y las preguntas, en /como-trabajamos/.
+const inicio = hero + necesidad + proyectosInicio + clientes + ejemplos + comoInicio + contacto();
 
 const solucionesPag = `<section class="sec cabp" aria-labelledby="t"><p class="eti">Soluciones</p><h1 class="h1 h1--p" id="t">Lo que podemos resolver para tu negocio</h1><p class="baj">Cinco necesidades que escuchamos todo el tiempo. Cada una con qué resuelve, qué podemos hacer, cómo funcionaría y qué hace falta para empezar.</p>
 <nav class="ind" aria-label="Soluciones">${SOLUCIONES.map((s, i) => `<a href="#${s.id}"><span>0${i + 1}</span>${s.titulo}</a>`).join('')}</nav>${capacidades}</section>
@@ -211,9 +212,9 @@ const proyectosPag = `<section class="sec cabp" aria-labelledby="t"><p class="et
 
 const comoPag = `<section class="sec cabp" aria-labelledby="t"><p class="eti">Cómo trabajamos</p><h1 class="h1 h1--p" id="t">Primero entendemos. Después construimos.</h1><p class="baj">Cuatro pasos, un acuerdo por escrito y las mismas personas de principio a fin.</p></section>
 <section class="sec como sec--top0" aria-labelledby="t-pasos"><h2 class="oculto" id="t-pasos">Los cuatro pasos</h2>${pasos}</section>
-<section class="sec acuerdo" aria-labelledby="t-acu">${cabeza('t-acu', 'Acuerdo claro', 'Lo que conviene saber antes de empezar', 'Lo particular de cada proyecto queda escrito en su propuesta.')}${acuerdo()}</section>
+<section class="sec acuerdo" aria-labelledby="t-acu">${cabeza('t-acu', 'Lo que conviene saber antes de empezar', 'Lo particular de cada proyecto queda escrito en su propuesta.')}${acuerdo()}</section>
 ${personas}
-<section class="sec" aria-labelledby="preguntas">${cabeza('preguntas', 'Preguntas', 'Lo que suelen preguntarnos')}${preguntas(PREGUNTAS)}</section>${contacto()}`;
+<section class="sec" aria-labelledby="preguntas">${cabeza('preguntas', 'Lo que suelen preguntarnos')}${preguntas(PREGUNTAS)}</section>${contacto()}`;
 
 const preguntasPag = `<section class="sec cabp" aria-labelledby="t"><p class="eti">Preguntas</p><h1 class="h1 h1--p" id="t">Lo que suele aparecer antes de empezar</h1><p class="baj">Respuestas claras para entender cómo trabajamos y qué puede necesitar tu proyecto.</p></section>
 ${PREGUNTAS_PAG.map(([t, b, l], i) => `<section class="sec" aria-labelledby="pg-${i}">${cabeza('pg-' + i, t, b)}${preguntas(l)}</section>`).join('')}${contacto()}`;
