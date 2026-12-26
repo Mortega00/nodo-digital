@@ -11,7 +11,7 @@ const entrar = async (w, tema, id, alto) => { const p = await abrir(w, tema); if
 const foto = (p, id) => p.$eval(`#dm-${id} .dm__g`, g => [...g.querySelectorAll('[data-lado]')].map(l => l.textContent + [...l.querySelectorAll('input,select')].map(e => e.type === 'radio' || e.type === 'checkbox' ? +e.checked : e.value).join()).join('¦').replace(/\d\d:\d\d/g, 'h'));
 
 // Mando de una demo: toca del lado del cliente o del negocio y, en el celular, cambia de vista antes.
-const mando = (p, id, d) => {
+export const mando = (p, id, d) => {
   const raiz = `#dm-${id} `, cel = p.viewportSize().width < 992;
   const lado = async v => { if (cel && await p.getAttribute(`${raiz}.dm__g`, 'data-ver') !== v) await p.click(`${raiz}[data-vista=${v}]`); };
   const L = v => p.locator(`${raiz}[data-lado=${v}]`);

@@ -5,6 +5,7 @@
 import { writeFileSync, mkdirSync } from 'node:fs';
 import { b, B, NAV, PROD, PAGS, ANCHOS, rapido, abrir, ok, revisar, teclado, enlaces, fallas, cuenta, tarea, sola, correr } from './comun.mjs';
 import './demos.mjs';
+import './ingles.mjs';
 import { PAGS_AL, ANCHOS_AL, medir } from './alineacion.mjs';
 
 // 1. Cada página en cada ancho y tema: desborde, imágenes, objetivos táctiles, movimiento reducido, SEO, axe y consola.
@@ -113,7 +114,7 @@ tarea('Portada comercial', async () => { // Un bloque por idea, en este orden, y
   await cta.click(); await p.waitForURL('**/contacto/'); ok(!await p.locator('.cab__cta').isVisible(), d, 'se repite en contacto'); await p.context().close();
 });
 tarea('Soluciones: detalles plegados', async () => {
-  const d = 'soluciones plegadas', p = await abrir(390, 'claro'); await p.goto(B + '/soluciones/'); const v = () => p.$$eval('[data-pliega]', l => l.map(x => +x.open).join(''));
+  const d = 'soluciones plegadas', p = await abrir(390, 'claro'); await p.goto(B + '/soluciones/', { waitUntil: 'networkidle' }); const v = () => p.$$eval('[data-pliega]', l => l.map(x => +x.open).join(''));
   ok(await v() === '00000', d, 'en el celular arrancan abiertos'); await p.locator('[data-pliega] summary').first().click(); ok(await v() === '10000' && await p.getByText('ve que cubris su zona').isVisible(), d, 'no se abren');
   await p.setViewportSize({ width: 1280, height: 800 }); await p.waitForTimeout(150); ok(await v() === '11111', d, 'en computadora queda contenido escondido'); await p.context().close();
 });
@@ -195,7 +196,7 @@ tarea('Legales', async () => { // Legales, preguntas y rutas heredadas
   await p.goto(B + '/admin.html'); ok((await p.content()).includes('noindex'), d, 'admin sin noindex');
   await p.context().close();
 });
-tarea('enlaces', async () => { const p = await abrir(1440, 'claro'); await enlaces(p, [...PAGS, '/casos/nativa-estetica/', '/servicios/diseno-web/', '/servicios/presencia-local/']); await p.context().close(); });
+tarea('enlaces', async () => { const p = await abrir(1440, 'claro'); await enlaces(p, [...PAGS, '/casos/nativa-estetica/', '/servicios/diseno-web/', '/servicios/presencia-local/', '/en/case-studies/nativa-estetica/']); await p.context().close(); });
 
 for (const w of rapido ? [390, 1440] : ANCHOS_AL) tarea(`alineación ${w}`, async () => { const p = await abrir(w, 'claro'); for (const r of PAGS_AL) { await p.goto(B + r, { waitUntil: 'domcontentloaded' }); await p.waitForTimeout(80); const m = await medir(p); ok(!m.length, `${r} ${w} alineación`, m.join(' / ')); } await p.context().close(); });
 

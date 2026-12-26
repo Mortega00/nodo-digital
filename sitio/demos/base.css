@@ -20,7 +20,7 @@
 .quitar:hover{color:var(--er)!important;border-color:var(--er)}
 .conf{display:inline-flex;flex-wrap:wrap;align-items:center;gap:.35rem}.conf__p{font-size:.85rem;font-weight:620;color:var(--er)}
 .conf button{min-height:2.75rem;padding:0 .7rem;border-radius:var(--r2,.5rem);font-size:.85rem;font-weight:620}
-.conf__si{border:1px solid var(--er);background:var(--er);color:var(--sobre-er,#fff)!important}.conf__no{border:1px solid var(--l2);background:var(--f)}
+.conf__si{border:1px solid var(--er);background:var(--er);color:var(--sobre-er,#fff)!important}.conf__no{min-width:2.75rem;border:1px solid var(--l2);background:var(--f)}
 .cant{display:inline-flex;align-items:center;border:1px solid var(--l2);border-radius:var(--r2,.5rem)}.cant button{width:2.75rem;height:2.75rem;border:0;background:none;font-size:1.15rem;line-height:1}.cant button:disabled{opacity:.35}.cant output{min-width:1.6rem;text-align:center;font-weight:650;font-variant-numeric:tabular-nums}
 .op{position:relative;display:block}.op input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer;z-index:1}.op input:disabled{cursor:not-allowed}
 .op>span{display:flex;align-items:center;justify-content:center;gap:.3rem;min-height:2.75rem;padding:.3rem .8rem;border:1px solid var(--l2);border-radius:var(--r2,.5rem);font-size:.9rem;line-height:1.25;transition:background-color .18s,border-color .18s}

@@ -344,7 +344,7 @@ details{interpolate-size:allow-keywords}details::details-content{height:0;overfl
 .leg h2{font-size:1.3rem;letter-spacing:-.02em;margin-bottom:.75rem}.leg h3{font-size:1.05rem;margin:1rem 0 .4rem}
 .leg p{color:var(--texto-2);max-width:68ch}.leg p+p{margin-top:.7rem}.leg strong{color:var(--texto)}
 .leg a{color:var(--acento);font-weight:560}
-.leg__nota{margin-top:1rem;padding:1rem 1.15rem;border:1px solid var(--linea);border-radius:.6rem;background:var(--sup)}
+.leg>.leg__nota:first-child{margin:0 0 1.5rem}.leg__nota{margin-top:1rem;padding:1rem 1.15rem;border:1px solid var(--linea);border-radius:.6rem;background:var(--sup)}
 .leg__f{margin-top:1rem;color:var(--texto-2);font-size:.9rem}
 .cabp+.leg{margin-inline:auto}
 
@@ -387,6 +387,13 @@ details{interpolate-size:allow-keywords}details::details-content{height:0;overfl
   .pie__cs{gap:0;border-block:1px solid var(--linea)}.pie__c{gap:0;padding:0;border:0;border-radius:0;background:none}.pie__c+.pie__c{border-top:1px solid var(--linea)}.pie__c strong{font-size:1rem}.pie__c span{display:none}.pie__c{grid-template-columns:1fr auto;align-items:center;min-height:3rem}.pie__c em{margin:0;font-size:0;gap:0}
   .pie__l{display:flex;gap:0 1.1rem;padding-top:0;border-top:0;font-size:.84rem}.pie__n{order:9;flex-basis:100%}
 }
+
+/* Idioma (26/12/2026). En el celular deja su lugar a «Hablemos» cuando aparece; ahí sigue en el menú y en el pie. */
+.idi{display:inline-grid;place-items:center;min-width:2.75rem;height:2.75rem;border-radius:.6rem;color:var(--texto-2);font-size:.9rem;font-weight:620;letter-spacing:.02em;text-decoration:none}.idi:hover{color:var(--texto);background:var(--sup)}
+.menu .idi-l{display:inline-flex;align-items:center;min-height:2.75rem;color:inherit;font-weight:560;text-underline-offset:4px}
+.no__en{margin-top:1.5rem;font-size:1rem}
+.idi,.tema,.hamb{flex:none}
+@media (max-width:40rem) and (min-width:23.41rem){body:not(.p-contacto) .cab[data-pide] .idi{display:none}.cab:not([data-pide]) .cab__cta{position:absolute}}
 
 /* Cambio de tema: el tema nuevo se abre en círculo desde el botón (view transitions). */
 :root[data-vt=tema]::view-transition-old(root),:root[data-vt=tema]::view-transition-new(root){animation:none;mix-blend-mode:normal}

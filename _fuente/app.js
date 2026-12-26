@@ -47,6 +47,9 @@ for (const b of $$('[data-tema-btn]')) b.addEventListener('click', () => {
   t.finished.catch(() => {}).finally(() => delete raiz.dataset.vt);
 });
 
+// Idioma: el enlace lleva a la misma página en el otro idioma, con el filtro, la ficha o la necesidad que esté elegida.
+for (const a of $$('[data-idioma]')) a.addEventListener('click', () => { a.search = location.search; });
+
 // Menú de pantalla completa: dialog modal, Escape lo cierra y el foco vuelve al botón.
 const menu = $('dialog[data-menu]');
 if (menu) {

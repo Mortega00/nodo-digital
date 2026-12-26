@@ -3,10 +3,13 @@
 // Los recursos (imágenes, fuente, NODI) viven en /sitio/recursos y se editan ahí. No toca el ecosistema, /hola,
 // /propuesta, /admin, /tarjeta ni las demos: esas rutas siguen con sus propios archivos.
 // Uso: node _fuente/construir.mjs   (GitHub Pages no publica carpetas que empiezan con "_", así que _fuente queda privada).
-import { mkdir, writeFile, copyFile, readdir } from 'node:fs/promises';
+import { mkdir, writeFile, copyFile, readdir, readFile } from 'node:fs/promises';
 import { resolve, dirname } from 'node:path';
 import { paginas, marco } from './paginas.mjs';
 import { ESTACIONAL } from './estacional.mjs';
+import { traductor, traducirFuentes } from './idiomas.mjs';
+import * as INGLES from './idiomas/en.mjs';
+import { COMUN, DEMOS as DEMOS_EN, APP as APP_EN } from './idiomas/demos-en.mjs';
 
 const SITIO = 'https://nododigital.com.ar';
 const ORG = `${SITIO}/#organizacion`;
@@ -30,6 +33,18 @@ const REDIRECCIONES = {
   'proyectos/start/index.html': '/proyectos/',
 };
 
+// Idiomas. El castellano es el original y vive en las direcciones de siempre; el inglés se genera desde él en /en/.
+// Las demos, el ecosistema y los sitios de los proyectos siguen en castellano.
+const igual = t => t;
+const ES = { id: 'es', lang: 'es-AR', og: 'es_AR', app: 'app.js', texto: igual, html: igual, ruta: igual };
+const tr = traductor(INGLES);
+const EN = { id: 'en', lang: 'en', og: 'en_US', app: 'app.en.js', ...tr };
+const enIngles = p => ({ ...p, ruta: INGLES.RUTAS[p.ruta], original: p.ruta, titulo: tr.texto(p.titulo), descripcion: tr.texto(p.descripcion),
+  migas: p.migas?.map(([t, h]) => [tr.texto(t), ...(h ? [tr.ruta(h)] : [])]), faq: p.faq?.map(([q, a]) => [tr.html(q), tr.html(a)]),
+  servicio: p.servicio && { nombre: tr.texto(p.servicio.nombre), tipo: tr.texto(p.servicio.tipo) } });
+// Todas las páginas que se publican, con su idioma: las usan el sitemap, el verificador y las pruebas.
+export const publicadas = () => Object.entries(paginas).flatMap(([id, p]) => [[id, p, ES], ...(INGLES.RUTAS[p.ruta] ? [[id, enIngles(p), EN]] : [])]);
+
 export async function construir(raiz) {
   const src = `${raiz}/_fuente`;
   await mkdir(`${raiz}/sitio`, { recursive: true });
@@ -38,15 +53,28 @@ export async function construir(raiz) {
   for (const f of await readdir(`${src}/demos`)) await copyFile(`${src}/demos/${f}`, `${raiz}/sitio/demos/${f}`);
   await writeFile(`${raiz}/sitio/recursos/hilos-claro.svg`, hilosSvg(['#5f48ba', '#b9a7f2']));
   await writeFile(`${raiz}/sitio/recursos/hilos-oscuro.svg`, hilosSvg(['#8f7ae6', '#d9cffb']));
-  for (const [id, p] of Object.entries(paginas)) {
+  await traducirScripts(src, raiz);
+  const todas = publicadas(), docs = [];
+  for (const [id, p, L] of todas) {
     const archivo = p.archivo ?? (p.ruta === '/' ? 'index.html' : `${p.ruta.slice(1)}index.html`);
-    await mkdir(dirname(`${raiz}/${archivo}`), { recursive: true });
-    await writeFile(`${raiz}/${archivo}`, doc(id, p));
+    docs.push([archivo, doc(id, p, L)]);
   }
+  if (tr.faltan.size) throw new Error(`Faltan ${tr.faltan.size} textos en _fuente/idiomas/en.mjs:\n${[...tr.faltan].join('\n')}`);
+  for (const [archivo, h] of docs) { await mkdir(dirname(`${raiz}/${archivo}`), { recursive: true }); await writeFile(`${raiz}/${archivo}`, h); }
   for (const [archivo, a] of Object.entries(REDIRECCIONES)) await writeFile(`${raiz}/${archivo}`, redireccion(a));
   await writeFile(`${raiz}/sitemap.xml`, sitemap());
   await writeFile(`${raiz}/robots.txt`, ROBOTS);
-  console.log(`web comercial (${MODO}):`, Object.keys(paginas).length, 'páginas,', Object.keys(REDIRECCIONES).length, 'redirecciones');
+  console.log(`web comercial (${MODO}):`, todas.length, 'páginas,', Object.keys(REDIRECCIONES).length, 'redirecciones');
+}
+
+async function traducirScripts(src, raiz) {
+  const leer = async l => Object.fromEntries(await Promise.all(l.map(async f => [f.split('/').pop(), await readFile(`${src}/${f}`, 'utf8')])));
+  const d = traducirFuentes(await leer((await readdir(`${src}/demos`)).filter(f => f.endsWith('.js')).map(f => `demos/${f}`)), DEMOS_EN, COMUN), a = traducirFuentes(await leer(['app.js']), { 'app.js': APP_EN });
+  const sueltos = [...d.sueltos, ...a.sueltos];
+  if (sueltos.length) throw new Error(`No coinciden con _fuente/idiomas/demos-en.mjs:\n${sueltos.join('\n')}`);
+  await mkdir(`${raiz}/sitio/demos/en`, { recursive: true });
+  for (const [f, c] of Object.entries(d.salida)) await writeFile(`${raiz}/sitio/demos/en/${f}`, c);
+  await writeFile(`${raiz}/sitio/app.en.js`, a.salida['app.js']);
 }
 
 const indexable = p => MODO === 'produccion' && p.indexar !== false;
@@ -60,46 +88,56 @@ const organizacion = {
   logo: { '@type': 'ImageObject', url: `${SITIO}/assets/logo.png` }, image: `${SITIO}/assets/nodo-social-preview.png`,
   description: 'Diseño y desarrollo de páginas web, tiendas online, cartas digitales y sistemas a medida para negocios y profesionales.',
   email: 'hola@nododigital.com.ar', telephone: '+54 9 11 3070-0900',
-  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+54 9 11 3070-0900', availableLanguage: 'es' },
+  contactPoint: { '@type': 'ContactPoint', contactType: 'customer service', telephone: '+54 9 11 3070-0900', availableLanguage: ['es', 'en'] },
   // Zona confirmada por NODO el 23/12/2026: encuentros en CABA y Gran Buenos Aires; a distancia con el resto de la Argentina y otros países. Sin oficina abierta al público.
   areaServed: [{ '@type': 'Country', name: 'Argentina' }, { '@type': 'City', name: 'Ciudad Autónoma de Buenos Aires' }, { '@type': 'AdministrativeArea', name: 'Gran Buenos Aires' }],
   knowsAbout: ['Diseño web', 'Desarrollo web', 'Tiendas online', 'Cartas digitales', 'Sistemas web a medida', 'SEO local'],
 };
-function grafo(id, p) {
-  const url = `${SITIO}${p.ruta}`, g = [];
-  if (id === 'index') g.push(organizacion, { '@type': 'WebSite', '@id': `${SITIO}/#sitio`, url: `${SITIO}/`, name: 'NODO Digital', alternateName: 'NODO', inLanguage: 'es-AR', publisher: { '@id': ORG } });
-  g.push({ '@type': p.faq && id === 'preguntas' ? 'FAQPage' : 'WebPage', '@id': `${url}#pagina`, url, name: p.titulo, description: p.descripcion, inLanguage: 'es-AR', isPartOf: { '@id': `${SITIO}/#sitio` }, ...(id === 'index' ? { about: { '@id': ORG } } : {}),
+function grafo(id, p, L) {
+  const url = `${SITIO}${p.ruta}`, g = [], t = L.texto, org = { ...organizacion, description: t(organizacion.description), areaServed: organizacion.areaServed.map(a => ({ ...a, name: t(a.name) })), knowsAbout: organizacion.knowsAbout.map(t) };
+  if (id === 'index') g.push(org, { '@type': 'WebSite', '@id': `${SITIO}/#sitio`, url: `${SITIO}/`, name: 'NODO Digital', alternateName: 'NODO', inLanguage: ['es-AR', 'en'], publisher: { '@id': ORG } });
+  g.push({ '@type': p.faq && id === 'preguntas' ? 'FAQPage' : 'WebPage', '@id': `${url}#pagina`, url, name: p.titulo, description: p.descripcion, inLanguage: L.lang, isPartOf: { '@id': `${SITIO}/#sitio` }, ...(id === 'index' ? { about: { '@id': ORG } } : {}),
     ...(p.servicio ? { mainEntity: { '@id': `${url}#servicio` } } : {}), ...(p.migas ? { breadcrumb: { '@id': `${url}#migas` } } : {}),
     ...(p.faq && id === 'preguntas' ? { mainEntity: p.faq.map(preguntaLd) } : {}) });
-  if (p.migas) g.push({ '@type': 'BreadcrumbList', '@id': `${url}#migas`, itemListElement: [['Inicio', '/'], ...p.migas].map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h || i === p.migas.length ? { item: `${SITIO}${h ?? p.ruta}` } : {}) })) });
-  if (p.servicio) g.push({ '@type': 'Service', '@id': `${url}#servicio`, name: p.servicio.nombre, serviceType: p.servicio.tipo, description: p.descripcion, url, provider: { '@id': ORG }, areaServed: organizacion.areaServed, availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITIO}/contacto/`, servicePhone: { '@type': 'ContactPoint', telephone: '+54 9 11 3070-0900' } } },
+  if (p.migas) g.push({ '@type': 'BreadcrumbList', '@id': `${url}#migas`, itemListElement: [[t('Inicio'), L.ruta('/')], ...p.migas].map(([t, h], i) => ({ '@type': 'ListItem', position: i + 1, name: t, ...(h || i === p.migas.length ? { item: `${SITIO}${h ?? p.ruta}` } : {}) })) });
+  if (p.servicio) g.push({ '@type': 'Service', '@id': `${url}#servicio`, name: p.servicio.nombre, serviceType: p.servicio.tipo, description: p.descripcion, url, provider: { '@id': ORG }, areaServed: org.areaServed, availableChannel: { '@type': 'ServiceChannel', serviceUrl: `${SITIO}${L.ruta('/contacto/')}`, servicePhone: { '@type': 'ContactPoint', telephone: '+54 9 11 3070-0900' } } },
     { '@type': 'FAQPage', '@id': `${url}#preguntas`, url, mainEntity: p.faq.map(preguntaLd) });
-  if (p.caso) g.push({ '@type': 'CreativeWork', '@id': `${url}#caso`, name: 'Sitio web de NATIVA Estética', url, image: `${SITIO}/sitio/recursos/p/nativa-1200.webp`, creator: { '@id': ORG }, inLanguage: 'es-AR', about: { '@type': 'Organization', name: p.caso.nombre, url: p.caso.url } });
+  if (p.caso) g.push({ '@type': 'CreativeWork', '@id': `${url}#caso`, name: t('Sitio web de NATIVA Estética'), url, image: `${SITIO}/sitio/recursos/p/nativa-1200.webp`, creator: { '@id': ORG }, inLanguage: 'es-AR', about: { '@type': 'Organization', name: p.caso.nombre, url: p.caso.url } });
   return { '@context': 'https://schema.org', '@graph': g };
 }
 const preguntaLd = ([q, a]) => ({ '@type': 'Question', name: texto(q), acceptedAnswer: { '@type': 'Answer', text: texto(a) } });
 // "<" escapado: el JSON queda dentro de un <script> y ningún texto puede cerrarlo antes de tiempo.
-const ldJson = (id, p) => p.indexar === false ? '' : `<script type="application/ld+json">${JSON.stringify(grafo(id, p)).replace(/</g, '\\u003c')}</script>`;
+const ldJson = (id, p, L) => p.indexar === false ? '' : `<script type="application/ld+json">${JSON.stringify(grafo(id, p, L)).replace(/</g, '\\u003c')}</script>`;
 
-const doc = (id, p) => `<!doctype html>
-<html lang="es-AR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+// Selector de idioma: el mismo enlace, corto en la cabecera y completo en el menú y el pie. Apunta a la página equivalente.
+const idioma = (h, p, L) => {
+  const otro = L.id === 'en' ? { href: p.original, l: 'es', corto: 'ES', largo: 'Versión en español', aria: 'Ver esta página en español' } : { href: INGLES.RUTAS[p.ruta] ?? '/en/', l: 'en', corto: 'EN', largo: 'English version', aria: 'View this page in English' };
+  const a = (cls, t, aria) => `<a class="${cls}" href="${otro.href}" hreflang="${otro.l}" lang="${otro.l}"${aria ? ` aria-label="${t}. ${aria}"` : ''} data-idioma>${t}</a>`;
+  return h.replaceAll('%%IDIOMA_LARGO%%', a('idi-l', otro.largo)).replaceAll('%%IDIOMA%%', a('idi', otro.corto, otro.aria));
+};
+// Términos y privacidad en inglés avisan que son una traducción y enlazan el original.
+const avisoLegal = (id, L) => L.id === 'en' && ['terminos', 'privacidad'].includes(id) ? `<p class="leg__nota">This is an English translation of the original text in Spanish. <a href="${paginas[id].ruta}" hreflang="es" data-idioma>Read the original</a>.</p>` : '';
+const alternas = p => { const es = p.original ?? p.ruta, en = INGLES.RUTAS[es]; return en ? [['es', es], ['en', en], ['x-default', es]] : []; };
+
+const doc = (id, p, L) => `<!doctype html>
+<html lang="${L.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(p.titulo)}</title><meta name="description" content="${esc(p.descripcion)}">${indexable(p) ? '' : '<meta name="robots" content="noindex,nofollow">'}
-${p.indexar === false ? '' : `<link rel="canonical" href="${SITIO}${p.ruta}">`}
+${p.indexar === false ? '' : `<link rel="canonical" href="${SITIO}${p.ruta}">${alternas(p).map(([l, r]) => `<link rel="alternate" hreflang="${l}" href="${SITIO}${r}">`).join('')}`}
 <meta property="og:site_name" content="NODO Digital"><meta property="og:title" content="${esc(p.titulo)}"><meta property="og:description" content="${esc(p.descripcion)}"><meta property="og:type" content="website"><meta property="og:url" content="${SITIO}${p.ruta}">
-<meta property="og:image" content="${SITIO}/assets/nodo-social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="NODO Digital: diseño y desarrollo web para negocios"><meta property="og:locale" content="es_AR"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:image" content="${SITIO}/assets/nodo-social-preview.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="${L.texto('NODO Digital: diseño y desarrollo web para negocios')}"><meta property="og:locale" content="${L.og}"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)"><meta name="theme-color" content="#0c0b10" media="(prefers-color-scheme: dark)">
 <link rel="icon" type="image/png" href="/assets/logo.png"><link rel="apple-touch-icon" href="/assets/logo.png"><link rel="preload" href="/sitio/recursos/inter.woff2" as="font" type="font/woff2" crossorigin>
-${ldJson(id, p)}
+${ldJson(id, p, L)}
 <script>${cabeza()}</script>
 <link rel="stylesheet" href="/sitio/estilo.css"></head>
-<body class="p-${id.replace(/\//g, '-')}"><a class="saltar" href="#contenido">Ir al contenido</a>
-${id === 'index' ? INTRO : ''}${marco(p.act, p.cuerpo)}
-<script type="module" src="/sitio/app.js"></script>
+<body class="p-${id.replace(/\//g, '-')}"><a class="saltar" href="#contenido">${L.texto('Ir al contenido')}</a>
+${id === 'index' ? INTRO : ''}${idioma(L.html(marco(p.act, p.cuerpo)), p, L).replace('<article class="sec sec--top0 leg">', m => m + avisoLegal(id, L))}
+<script type="module" src="/sitio/${L.app}"></script>
 </body></html>
 `;
 
 // Antes de pintar: tema, movimiento pausado, edición de temporada y si corresponde la bienvenida (una vez por sesión, solo en la portada).
-const cabeza = () => `(function(){var d=document.documentElement,t,m;try{t=localStorage.getItem('nodo-h-tema');m=localStorage.getItem('nodo-movimiento')}catch(e){}d.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro');if(m==='pausa')d.dataset.mov='pausa';try{if(location.pathname==='/'&&!sessionStorage.getItem('nodo_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='si';sessionStorage.setItem('nodo_intro_seen','true');setTimeout(function(){delete d.dataset.intro},4000)}}catch(e){}d.classList.add('js');var E=${JSON.stringify(ESTACIONAL)},q=new URLSearchParams(location.search).get('temporada'),a=Date.now();for(var k in E){var e=E[k];if(q===k||(q!=='ninguna'&&e.activa&&a>=Date.parse(e.desde)&&a<Date.parse(e.hasta))){d.dataset.temporada=k;break}}})()`;
+const cabeza = () => `(function(){var d=document.documentElement,t,m;try{t=localStorage.getItem('nodo-h-tema');m=localStorage.getItem('nodo-movimiento')}catch(e){}d.dataset.tema=t||(matchMedia('(prefers-color-scheme: dark)').matches?'oscuro':'claro');if(m==='pausa')d.dataset.mov='pausa';try{if((location.pathname==='/'||location.pathname==='/en/')&&!sessionStorage.getItem('nodo_intro_seen')&&!matchMedia('(prefers-reduced-motion: reduce)').matches){d.dataset.intro='si';sessionStorage.setItem('nodo_intro_seen','true');setTimeout(function(){delete d.dataset.intro},4000)}}catch(e){}d.classList.add('js');var E=${JSON.stringify(ESTACIONAL)},q=new URLSearchParams(location.search).get('temporada'),a=Date.now();for(var k in E){var e=E[k];if(q===k||(q!=='ninguna'&&e.activa&&a>=Date.parse(e.desde)&&a<Date.parse(e.hasta))){d.dataset.temporada=k;break}}})()`;
 
 // Bienvenida: la N oficial aparece entre los hilos, toma profundidad y se abre hacia la portada (unos 1,7 s).
 // Es solo CSS: si un script falla, igual termina sola. Una vez por sesión, solo en la portada y nunca con movimiento reducido.
@@ -113,8 +151,8 @@ const redireccion = a => `<!doctype html><html lang="es-AR"><head><meta charset=
 // Sitemap: solo páginas comerciales indexables, con su URL canónica. En producción lleva la fecha de publicación.
 const HOY = new Date().toISOString().slice(0, 10);
 const sitemap = () => `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${Object.values(paginas).filter(p => p.indexar !== false).map(p => `  <url><loc>${SITIO}${p.ruta}</loc>${MODO === 'produccion' ? `<lastmod>${HOY}</lastmod>` : ''}</url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${publicadas().map(([, p]) => p).filter(p => p.indexar !== false).map(p => `  <url><loc>${SITIO}${p.ruta}</loc>${alternas(p).map(([l, r]) => `<xhtml:link rel="alternate" hreflang="${l}" href="${SITIO}${r}"/>`).join('')}${MODO === 'produccion' ? `<lastmod>${HOY}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
 `;
 

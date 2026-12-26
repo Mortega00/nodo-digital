@@ -35,11 +35,11 @@ const visor = `<dialog class="visor" data-visor aria-label="Foto ampliada"><butt
 
 export const marco = (act, cuerpo) => `<header class="cab" data-cab><div class="cab__in">${marca(act)}
 <nav class="cab__nav" aria-label="Principal">${NAV.map(([h, t, k]) => `<a href="${h}"${k === act ? ' aria-current="page"' : ''}>${t}</a>`).join('')}</nav>
-<div class="cab__der">${tema}<a class="btn btn--s cab__cta" href="/contacto/">Hablemos</a>
+<div class="cab__der">%%IDIOMA%%${tema}<a class="btn btn--s cab__cta" href="/contacto/">Hablemos</a>
 <button class="hamb" type="button" data-abre-menu aria-haspopup="dialog" aria-label="Abrir menú"><i></i><i></i></button></div></div></header>
 <dialog class="menu" data-menu aria-label="Menú"><div class="menu__in"><div class="menu__cab">${marca(act, 'marca--inv')}<button class="hamb hamb--x" type="button" data-cierra aria-label="Cerrar menú"><i></i><i></i></button></div>
 <nav aria-label="Menú"><ol>${[['/', 'Inicio', 'index'], ...NAV, ['/contacto/', 'Contacto', 'contacto']].map(([h, t, k], i) => `<li style="--i:${i}"><a href="${h}"${k === act ? ' aria-current="page"' : ''}><span>0${i + 1}</span>${t}</a></li>`).join('')}</ol></nav>
-<div class="menu__pie"><a class="btn btn--blanco" href="${wa(WA_SALUDO)}" target="_blank" rel="noreferrer">Escribir por WhatsApp</a><p>En persona en CABA y Gran Buenos Aires. A distancia, en cualquier país.</p></div></div></dialog>
+<div class="menu__pie">%%IDIOMA_LARGO%%<a class="btn btn--blanco" href="${wa(WA_SALUDO)}" target="_blank" rel="noreferrer">Escribir por WhatsApp</a><p>En persona en CABA y Gran Buenos Aires. A distancia, en cualquier país.</p></div></div></dialog>
 <main id="contenido">${cuerpo}</main>
 <footer class="pie"><div class="pie__in">
 <div class="pie__m">${marca(act)}<p>Diseñamos y construimos soluciones digitales de forma clara.</p>
@@ -49,7 +49,7 @@ export const marco = (act, cuerpo) => `<header class="cab" data-cab><div class="
 <div class="pie__b"><h2 class="pie__t">Ubicación y modalidad</h2><p><strong>Buenos Aires y Gran Buenos Aires</strong><br>Argentina</p><p>Coordinamos encuentros presenciales en CABA y Gran Buenos Aires. Con el resto del país y con otros países trabajamos de forma remota.</p></div>
 <div class="pie__cs"><a class="pie__c" href="/ecosistema.html"><strong>Ecosistema NODO</strong><span>Productos, herramientas y exploraciones en desarrollo.</span><em>Conocer Ecosistema NODO ${flecha}</em></a>
 <a class="pie__c" href="${wa(WA_SALUDO)}" target="_blank" rel="noreferrer"><strong>¿Algo más específico?</strong><span>Contanos qué queres resolver.</span><em>Contactar NODO ${sale}</em></a></div>
-<div class="pie__l"><p>© 2026 NODO</p><a href="/terminos/">Términos y condiciones</a><a href="/privacidad/">Política de privacidad</a><p class="pie__n">Las demos usan negocios, precios y datos inventados.</p><button class="pie__mov" type="button" data-movimiento aria-pressed="false">Pausar animaciones</button></div>
+<div class="pie__l"><p>© 2026 NODO</p><a href="/terminos/">Términos y condiciones</a><a href="/privacidad/">Política de privacidad</a><p class="pie__n">Las demos usan negocios, precios y datos inventados.</p><button class="pie__mov" type="button" data-movimiento aria-pressed="false">Pausar animaciones</button>%%IDIOMA_LARGO%%</div>
 </div></footer>
 ${EQUIPO.map(perfil).join('')}${visor}`;
 
@@ -182,7 +182,8 @@ const casoNativa = `<section class="sec cabp" aria-labelledby="t">${migas([['Pro
 ${contacto('h2', servicio('diseno-web'))}`;
 
 const noEncontrada = `<section class="sec cabp" aria-labelledby="t"><p class="eti">Error 404</p><h1 class="h1 h1--p" id="t">No encontramos esta página</h1><p class="baj">Puede que la dirección haya cambiado o tenga un error. Estas son las secciones principales.</p>
-<nav class="ind" aria-label="Secciones"><a href="/">Inicio</a><a href="/servicios/">Servicios</a><a href="/soluciones/">Soluciones</a><a href="/proyectos/">Proyectos</a><a href="/contacto/">Contacto</a></nav></section>`;
+<nav class="ind" aria-label="Secciones"><a href="/">Inicio</a><a href="/servicios/">Servicios</a><a href="/soluciones/">Soluciones</a><a href="/proyectos/">Proyectos</a><a href="/contacto/">Contacto</a></nav>
+<p class="baj no__en" lang="en">Page not found. <a href="/en/" hreflang="en">Go to NODO Digital in English</a>.</p></section>`;
 
 // Páginas
 // La portada cuenta una sola cosa por bloque: qué necesitas, qué hicimos, para quién, probalo, cómo se contrata, escribinos.
