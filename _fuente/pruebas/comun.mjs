@@ -6,7 +6,7 @@ const axe = readFileSync(`${LAB}/node_modules/axe-core/axe.min.js`, 'utf8');
 export const B = process.env.SITIO ?? 'http://127.0.0.1:4600', NAV = process.env.NAVEGADOR ?? 'chromium', rapido = process.argv.includes('rapido');
 export const b = await pw[NAV].launch(), fallas = [], cuenta = { n: 0 };
 export { axe };
-export const PAGS_ES = ['/', '/soluciones/', '/servicios/', '/servicios/diseno-web/', '/servicios/landing-pages/', '/servicios/tiendas-online/', '/servicios/cartas-digitales/', '/servicios/sistemas-web/', '/servicios/mantenimiento-web/', '/servicios/presencia-local/', '/proyectos/', '/casos/nativa-estetica/', '/como-trabajamos/', '/contacto/', '/preguntas/', '/terminos/', '/privacidad/', '/404.html'];
+export const PAGS_ES = ['/', '/soluciones/', '/servicios/', '/servicios/diseno-web/', '/servicios/landing-pages/', '/servicios/tiendas-online/', '/servicios/cartas-digitales/', '/servicios/sistemas-web/', '/servicios/mantenimiento-web/', '/servicios/presencia-local/', '/servicios/rediseno-web/', '/servicios/diseno-web-a-distancia/', '/proyectos/', '/casos/nativa-estetica/', '/como-trabajamos/', '/contacto/', '/preguntas/', '/terminos/', '/privacidad/', '/404.html'];
 // Versión en inglés: la misma página en su dirección de /en/.
 export const PAGS_EN = Object.values((await import('../idiomas/en.mjs')).RUTAS), PAGS = [...PAGS_ES, ...PAGS_EN];
 // Modo de la construcción: en revisión todo lleva noindex; con PRODUCCION=1 (después de construir --produccion) las comerciales no.

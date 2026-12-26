@@ -33,7 +33,7 @@ for (const [, p, L] of publicadas()) {
   if (p.indexar !== false && canon !== `${SITIO}${p.ruta}`) mal(`${f}: canonical ${canon}`);
   // Idioma: lang correcto y pares hreflang recíprocos (se cruzan abajo).
   if (!h.includes(`<html lang="${L.lang}">`)) mal(`${f}: lang equivocado`);
-  if (p.indexar !== false) { const a = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map(m => [m[1], m[2]])); if (a[L.id] !== canon || a['x-default'] !== a.es) mal(`${f}: hreflang ${JSON.stringify(a)}`); alternas.set(canon, a); }
+  if (p.indexar !== false) { const a = Object.fromEntries([...h.matchAll(/<link rel="alternate" hreflang="([^"]*)" href="([^"]*)"/g)].map(m => [m[1], m[2]])); if (a[L.id] !== canon || a['x-default'] !== a.en) mal(`${f}: hreflang ${JSON.stringify(a)}`); alternas.set(canon, a); }
   for (const m of h.matchAll(/<img\b[^>]*>/g)) if (!/\salt="/.test(m[0])) mal(`${f}: imagen sin alt ${m[0].slice(0, 80)}`);
   for (const m of h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch (e) { mal(`${f}: JSON-LD inválido (${e.message})`); } }
   if (/supabase\.co|web\/web\.js|gtag\(|googletagmanager/i.test(h)) mal(`${f}: referencia a Supabase, al asesor anterior o a analítica`);
