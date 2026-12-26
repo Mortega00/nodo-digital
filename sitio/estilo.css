@@ -132,7 +132,7 @@ button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer}
 .nec__g{display:grid;gap:1.5rem}
 .nec__tabs{display:flex;flex-wrap:wrap;gap:.5rem}
 .nec__tabs button{display:flex;align-items:center;justify-content:center;min-height:3rem;padding:.4rem 1.15rem;border:1px solid var(--linea-2);border-radius:99px;background:none;color:var(--texto-2);font-weight:560;text-align:center;line-height:1.2;transition:color .2s,background-color .2s,border-color .25s}
-.nec__tabs button:hover{color:var(--texto);border-color:var(--texto)}
+.nec__tabs button:not([aria-selected=true]):hover{color:var(--texto);border-color:var(--texto)}
 .nec__tabs [aria-selected=true]{color:var(--sobre);border-color:var(--boton);background:var(--boton)}
 .nec__tabs button:last-child{border-style:dashed}.nec__tabs button[aria-selected=true]:last-child{border-style:solid}
 .nec__ps{display:grid}
